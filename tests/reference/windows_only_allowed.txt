@@ -1,0 +1,106 @@
+# Windows-only calls in engines/ that are known and allowed. Stream F owns this file (RISKS.md, risk 6).
+# One hit per line: kind <tab> file under engines/ <tab> the line of code, stripped. No line numbers.
+# A hit that is not here fails tests/reference/test_engines_windows_only.py. Read the new line, decide whether the
+# Mac build can live with it, then add it (or run the test file with --write and read the difference).
+# `file` lines are files that are Windows-only as a whole (.ps1, .bat, .cs): never needed by the Mac build.
+file	takeeditor/Edit Take (auto fix).bat	the whole file is Windows-only
+file	takeeditor/Edit Take (with review).bat	the whole file is Windows-only
+file	takeeditor/Edit Take.bat	the whole file is Windows-only
+file	takeeditor/Make Podcast.bat	the whole file is Windows-only
+file	takeeditor/Review Edit (AI).bat	the whole file is Windows-only
+file	takeeditor/Review Edit.bat	the whole file is Windows-only
+file	takeeditor/Take Editor.bat	the whole file is Windows-only
+file	takeeditor/TakeEditor.cs	the whole file is Windows-only
+file	takeeditor/TakeEditor.ps1	the whole file is Windows-only
+file	takeeditor/Tune Look.bat	the whole file is Windows-only
+.exe	takeeditor/agent_edit.py	<tts>\\.venv\\Scripts\\python.exe agent_edit.py <take.mp4> [--out <folder base>] [--from <an existing edit folder>]
+Scripts	takeeditor/agent_edit.py	<tts>\\.venv\\Scripts\\python.exe agent_edit.py <take.mp4> [--out <folder base>] [--from <an existing edit folder>]
+powershell	takeeditor/agent_edit.py	subprocess.call(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", os.path.join(HERE, "review_decide.ps1"), waiting_round])
+.exe	takeeditor/audacity_ctl.py	cands += [os.path.join(base, d, "Audacity.exe") for d in sorted(os.listdir(base), reverse=True)]
+.exe	takeeditor/audacity_ctl.py	cands += [r"C:\Program Files\Audacity\Audacity.exe"]
+.exe	takeeditor/audacity_ctl.py	if any(l.lower().startswith("audacity.exe") for l in subprocess.run(["tasklist", "/FI", "IMAGENAME eq Audacity.exe", "/NH"], capture_output=True, text=True).stdout.splitlines()):
+tasklist	takeeditor/audacity_ctl.py	if any(l.lower().startswith("audacity.exe") for l in subprocess.run(["tasklist", "/FI", "IMAGENAME eq Audacity.exe", "/NH"], capture_output=True, text=True).stdout.splitlines()):
+startfile	takeeditor/audacity_ctl.py	os.startfile(exe) # the way a double-click starts it
+.exe	takeeditor/broll_apply.py	for p in glob.glob(os.path.join(os.path.dirname(HERE), "Blender", "blender-*", "blender.exe")) + [shutil.which("blender") or ""]:
+.exe	takeeditor/broll_apply.py	sys.exit("BROLL Blender was not found. Set TELEPROMPTER_BLENDER to blender.exe (see INSTALL.md).")
+.exe	takeeditor/cam_sync.py	blender.exe -b --factory-startup -P cam_sync.py -- --a main.mp4 --b cam2.mp4 --windows windows.json --out camsync.json
+.exe	takeeditor/depth_take.py	<tts>\\.venv\\Scripts\\python.exe depth_take.py --take take.mp4 [--out <folder>] [--size 960]
+Scripts	takeeditor/depth_take.py	<tts>\\.venv\\Scripts\\python.exe depth_take.py --take take.mp4 [--out <folder>] [--size 960]
+LOCALAPPDATA	takeeditor/depth_take.py	3. Writes <cache>\\<take>_depth\\00001.png ... (8-bit, white = near). <cache> is %LOCALAPPDATA%\\Teleprompter\\depth,
+LOCALAPPDATA	takeeditor/depth_take.py	ap.add_argument("--out", help="default: %%LOCALAPPDATA%%/Teleprompter/depth")
+LOCALAPPDATA	takeeditor/depth_take.py	out = os.path.join(tempfile.gettempdir(), "teleprompter_depth_still") if a.image else os.path.join(os.path.abspath(a.out or os.path.join(os.environ.get("LOCALAPPDATA", tempfile.gettempdir()), "Teleprompter", "depth")), base + "_depth")
+.exe	takeeditor/depth_take.py	os.path.join(HERE, "..", "Blender", "blender-5.2.3", "blender.exe")):
+.exe	takeeditor/edit_podcast.py	blender.exe -b --factory-startup -P edit_podcast.py -- --seg <take1.mp4> --seg "<take2.mp4>@3.5-140.2" [...]
+.exe	takeeditor/edit_podcast.py	if c and os.path.exists(os.path.join(c, ".venv", "Scripts", "python.exe")):
+Scripts	takeeditor/edit_podcast.py	if c and os.path.exists(os.path.join(c, ".venv", "Scripts", "python.exe")):
+.exe	takeeditor/edit_podcast.py	r = subprocess.run([os.path.join(find_tts(), ".venv", "Scripts", "python.exe"), os.path.join(HERE, "voice_blend.py"), tmp, tmp2, tmp3],
+Scripts	takeeditor/edit_podcast.py	r = subprocess.run([os.path.join(find_tts(), ".venv", "Scripts", "python.exe"), os.path.join(HERE, "voice_blend.py"), tmp, tmp2, tmp3],
+.exe	takeeditor/edit_podcast.py	py = os.path.join(tts, ".venv", "Scripts", "python.exe") if tts else "python"
+Scripts	takeeditor/edit_podcast.py	py = os.path.join(tts, ".venv", "Scripts", "python.exe") if tts else "python"
+.exe	takeeditor/edit_podcast.py	py = os.path.join(tts, ".venv", "Scripts", "python.exe")
+Scripts	takeeditor/edit_podcast.py	py = os.path.join(tts, ".venv", "Scripts", "python.exe")
+.exe	takeeditor/edit_take.py	blender.exe -b --factory-startup -P edit_take.py -- --take <take.mp4> --start 3.5 --end 80.4
+.exe	takeeditor/edit_take.py	py = os.path.join(tts, ".venv", "Scripts", "python.exe") if tts else "python"
+Scripts	takeeditor/edit_take.py	py = os.path.join(tts, ".venv", "Scripts", "python.exe") if tts else "python"
+.exe	takeeditor/edit_take.py	if c and os.path.exists(os.path.join(c, ".venv", "Scripts", "python.exe")):
+Scripts	takeeditor/edit_take.py	if c and os.path.exists(os.path.join(c, ".venv", "Scripts", "python.exe")):
+.exe	takeeditor/ffmpeg_render.py	"FFMPEG Or set TAKEEDITOR_FFMPEG to the full path of ffmpeg.exe." % os.path.abspath(os.path.join(HERE, "..", "TakeEditor_tools", "ffmpeg")))
+.exe	takeeditor/fit_look.py	<tts>\\.venv\\Scripts\\python.exe fit_look.py <take.mp4> --style dramatic --out <look.json> [--times 0.25,0.5,0.75]
+Scripts	takeeditor/fit_look.py	<tts>\\.venv\\Scripts\\python.exe fit_look.py <take.mp4> --style dramatic --out <look.json> [--times 0.25,0.5,0.75]
+.exe	takeeditor/fit_look.py	blender = next((c for c in (os.environ.get("TELEPROMPTER_BLENDER", ""), os.path.join(HERE, "..", "Blender", "blender-5.2.3", "blender.exe")) if c and os.path.exists(c)), None)
+.exe	takeeditor/fit_look.py	if not blender: sys.exit("LOOK Blender was not found. It should be in the Blender folder beside the TakeEditor folder (or set TELEPROMPTER_BLENDER to blender.exe).")
+.exe	takeeditor/focus_track.py	<tts>\\.venv\\Scripts\\python.exe focus_track.py --face face.json --depth <depth folder> --out focus.json [--head <folder>]
+Scripts	takeeditor/focus_track.py	<tts>\\.venv\\Scripts\\python.exe focus_track.py --face face.json --depth <depth folder> --out focus.json [--head <folder>]
+.exe	takeeditor/grade_take.py	blender.exe -b --factory-startup -P grade_take.py -- --take take.mp4 [--look looks\office.json] (default: the look in looks\_active.txt)
+.exe	takeeditor/grade_take.py	sys.exit("grade_take.py runs inside Blender: blender.exe -b --factory-startup -P grade_take.py -- --take <take.mp4> "
+LOCALAPPDATA	takeeditor/grade_take.py	ap.add_argument("--depth", help="depth frames folder; default %%LOCALAPPDATA%%/Teleprompter/depth/<take>_depth")
+LOCALAPPDATA	takeeditor/grade_take.py	ddir = a.depth or os.path.join(os.environ.get("LOCALAPPDATA", ""), "Teleprompter", "depth", base + "_depth")
+.exe	takeeditor/lip_sync.py	blender.exe -b --factory-startup -P lip_sync.py -- --video take.mp4 --events events.json --out sync.json [--sheet lips.jpg]
+.exe	takeeditor/literal_words.py	<tts>\\.venv\\Scripts\\python.exe literal_words.py take.wav prints the words with times
+Scripts	takeeditor/literal_words.py	<tts>\\.venv\\Scripts\\python.exe literal_words.py take.wav prints the words with times
+.exe	takeeditor/make_edit.py	<tts>\\.venv\\Scripts\\python.exe make_edit.py <take.mp4> [<take.mp4> ...] [--cut 45.6-51.1] [--no-grade]
+Scripts	takeeditor/make_edit.py	<tts>\\.venv\\Scripts\\python.exe make_edit.py <take.mp4> [<take.mp4> ...] [--cut 45.6-51.1] [--no-grade]
+.exe	takeeditor/make_edit.py	ap.add_argument("--deep-clean", action="store_true", help="a noisy room: take the room noise out of the voice with DeepFilterNet (needs deep-filter.exe in ..\\TakeEditor_tools\\deepfilter)")
+LOCALAPPDATA	takeeditor/make_edit.py	_lf = os.path.join(os.environ.get("LOCALAPPDATA", os.path.dirname(_tk)), "Teleprompter", "fitted_looks", os.path.splitext(os.path.basename(_tk))[0], _st.capitalize() + ".json")
+.exe	takeeditor/make_edit.py	os.path.join(HERE, "..", "Blender", "blender-5.2.3", "blender.exe")) if c and os.path.exists(c)), None)
+.exe	takeeditor/make_edit.py	sys.exit("Blender was not found. It should be in the Blender folder beside the TakeEditor folder (or set TELEPROMPTER_BLENDER to blender.exe).")
+powershell	takeeditor/make_edit.py	cmd = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", fast] + cmd
+LOCALAPPDATA	takeeditor/make_edit.py	DEPTH = os.environ.get("TELEPROMPTER_DEPTH") or os.path.join(os.environ.get("LOCALAPPDATA", ""), "Teleprompter", "depth")
+.exe	takeeditor/mlt_render.py	c = [env] + glob.glob(os.path.join(HERE, "..", "TakeEditor_tools", "kdenlive", "*", "bin", "melt.exe"))
+.exe	takeeditor/mlt_render.py	if pf: c += [os.path.join(pf, "kdenlive", "bin", "melt.exe"), os.path.join(pf, "Shotcut", "melt.exe")]
+.exe	takeeditor/mlt_render.py	"MLT Put Kdenlive's standalone folder in TakeEditor_tools\\kdenlive beside the TakeEditor folder, or set TAKEEDITOR_MELT to the full path of melt.exe.")
+.exe	takeeditor/pause_trim.py	<tts>\\.venv\\Scripts\\python.exe pause_trim.py in.wav out.wav [--script script.txt] [--report out_pauses.txt]
+Scripts	takeeditor/pause_trim.py	<tts>\\.venv\\Scripts\\python.exe pause_trim.py in.wav out.wav [--script script.txt] [--report out_pauses.txt]
+.exe	takeeditor/plan_edit.py	<tts>\\.venv\\Scripts\\python.exe plan_edit.py --take take.mp4 [--script script.txt] [--cut 45.6-51.1]
+Scripts	takeeditor/plan_edit.py	<tts>\\.venv\\Scripts\\python.exe plan_edit.py --take take.mp4 [--script script.txt] [--cut 45.6-51.1]
+.exe	takeeditor/plan_edit.py	os.path.join(HERE, "..", "Blender", "blender-5.2.3", "blender.exe")):
+.exe	takeeditor/plan_edit.py	sys.exit("PLAN Blender was not found. It should be in the Blender folder beside the TakeEditor folder (or set TELEPROMPTER_BLENDER to blender.exe).")
+.exe	takeeditor/prep_take.py	blender.exe -b --factory-startup -P prep_take.py -- <take.mp4> <out folder> [--fps 2] [--width 960]
+.exe	takeeditor/qa_edit.py	<tts>\\.venv\\Scripts\\python.exe qa_edit.py <video.mp4> [--plan <take>_edit.json]
+Scripts	takeeditor/qa_edit.py	<tts>\\.venv\\Scripts\\python.exe qa_edit.py <video.mp4> [--plan <take>_edit.json]
+LOCALAPPDATA	takeeditor/qa_edit.py	ap.add_argument("--keep", action="store_true", help="keep the frames it pulled (in %%LOCALAPPDATA%%\\TakeEditor\\work)")
+LOCALAPPDATA	takeeditor/qa_edit.py	work = os.path.join(os.environ.get("LOCALAPPDATA") or tempfile.gettempdir(), "TakeEditor", "work",
+.exe	takeeditor/qa_edit.py	os.path.join(HERE, "..", "Blender", "blender-5.2.3", "blender.exe")) if c and os.path.exists(c)), None)
+.exe	takeeditor/qa_edit.py	if not blender: sys.exit("QA Blender was not found. It should be in the Blender folder beside the TakeEditor folder (or set TELEPROMPTER_BLENDER to blender.exe).")
+.exe	takeeditor/render_common.py	c = [env] + glob.glob(os.path.join(HERE, "..", "TakeEditor_tools", "ffmpeg", "*", "bin", exe + ".exe")) + [shutil.which(exe) or ""]
+file	takeeditor/review_decide.ps1	the whole file is Windows-only
+.exe	takeeditor/review_run.py	blender = next((c for c in (os.environ.get("TELEPROMPTER_BLENDER", ""), os.path.join(HERE, "..", "Blender", "blender-5.2.3", "blender.exe")) if c and os.path.exists(c)), None)
+powershell	takeeditor/review_run.py	subprocess.call(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", os.path.join(HERE, "review_decide.ps1"), rnd])
+.exe	takeeditor/review_run.py	try: subprocess.Popen(["notepad.exe", os.path.join(rnd, "REVIEW.md")]) # Notepad: many PCs have no program set for .md files
+notepad	takeeditor/review_run.py	try: subprocess.Popen(["notepad.exe", os.path.join(rnd, "REVIEW.md")]) # Notepad: many PCs have no program set for .md files
+file	takeeditor/review_window.ps1	the whole file is Windows-only
+file	takeeditor/settings_window.ps1	the whole file is Windows-only
+file	takeeditor/setup.ps1	the whole file is Windows-only
+.exe	takeeditor/sound_check.py	<tts>\\.venv\\Scripts\\python.exe sound_check.py --dir <folder> --desc "<n>~<mic>~<raw|default>~<level>|..." [--room 3]
+Scripts	takeeditor/sound_check.py	<tts>\\.venv\\Scripts\\python.exe sound_check.py --dir <folder> --desc "<n>~<mic>~<raw|default>~<level>|..." [--room 3]
+.exe	takeeditor/take_srt.py	<tts>/.venv/Scripts/python.exe take_srt.py --wav take.wav --script script.txt --out take.srt
+Scripts	takeeditor/take_srt.py	<tts>/.venv/Scripts/python.exe take_srt.py --wav take.wav --script script.txt --out take.srt
+file	takeeditor/track_face.ps1	the whole file is Windows-only
+.exe	takeeditor/tune_ui.py	Run by "Tune Look.bat": blender.exe --factory-startup <take>_grade.blend -P tune_ui.py
+.exe	takeeditor/voice_blend.py	<tts>\\.venv\\Scripts\\python.exe voice_blend.py main.wav air.wav out.wav [--cross 6500]
+Scripts	takeeditor/voice_blend.py	<tts>\\.venv\\Scripts\\python.exe voice_blend.py main.wav air.wav out.wav [--cross 6500]
+.exe	takeeditor/voice_chain.py	"""DeepFilterNet's program (deep-filter.exe, MIT / Apache-2.0): TAKEEDITOR_DEEPFILTER, or ..\\TakeEditor_tools\\deepfilter"""
+.exe	takeeditor/voice_chain.py	c = [env] + glob.glob(os.path.join(here, "..", "TakeEditor_tools", "deepfilter", "deep-filter*.exe")) + [shutil.which("deep-filter") or ""]
+.exe	takeeditor/voice_clean.py	<tts>/.venv/Scripts/python.exe voice_clean.py in.wav out.wav [--lufs -14] [--air 1.0] [--tone -62] [--profile voice.json]
+Scripts	takeeditor/voice_clean.py	<tts>/.venv/Scripts/python.exe voice_clean.py in.wav out.wav [--lufs -14] [--air 1.0] [--tone -62] [--profile voice.json]
+.exe	takeeditor/voice_clean.py	ap.add_argument("--deep", action="store_true", help="take the room noise out with DeepFilterNet first (for a noisy room; needs deep-filter.exe)")

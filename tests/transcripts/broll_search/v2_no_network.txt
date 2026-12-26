@@ -1,0 +1,11 @@
+#@ transcript 2
+#@ kind: broll_search
+#@ what: no library can be reached: a refusal
+#@ source: written by hand on 2026-12-25 from the lines in docs/PICTURES_AND_MUSIC.md; no engine was run
+#@ engine: version 2 of the pictures and music steps, as described, not as recorded
+#@ streams: a refusal is on the error stream, all else on standard output
+#@ changed: nothing was recorded, so nothing was changed
+#@ command: see the .meta.json beside this file
+#@ exit: 1
+BROLL None of the libraries could be reached, so nothing was searched. Check the internet connection.
+EXIT 1

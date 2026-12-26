@@ -1,0 +1,11 @@
+#@ transcript 2
+#@ kind: music_preview
+#@ what: a stretch mixed to listen to
+#@ source: written by hand on 2026-12-25 from the lines in docs/PICTURES_AND_MUSIC.md; no engine was run
+#@ engine: version 2 of the pictures and music steps, as described, not as recorded
+#@ streams: a refusal is on the error stream, all else on standard output
+#@ changed: nothing was recorded, so nothing was changed
+#@ command: see the .meta.json beside this file
+#@ exit: 0
+MUSIC wrote <BUILD>/edit_v001/music/preview.making.wav
+EXIT 0

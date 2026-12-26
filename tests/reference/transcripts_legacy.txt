@@ -1,0 +1,6 @@
+# Transcripts that are "legacy, no command line". Stream F owns this file (RISKS.md risk 8, CONTRACT_jobs.md section 10).
+# Each was recorded before engine commit e7a4e03 by the Take Editor's own test runs: the command line was not kept and
+# both output streams are mixed in one file. A transcript recorded from now on needs a <case>.meta.json beside it
+# instead (tests/reference/test_transcript_meta.py). Nothing may be ADDED here: the list only gets shorter, as each
+# kind gets a recorded golden run. One path per line, relative to tests/transcripts/.
+make_video/missing_take_old_engine.txt

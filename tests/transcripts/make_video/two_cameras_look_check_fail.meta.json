@@ -1,0 +1,26 @@
+{
+ "kind": "make_video",
+ "case": "two_cameras_look_check_fail",
+ "written_by_hand": true,
+ "note": "No engine printed this. The recording does not exist, and every figure is invented.",
+ "command": [
+  "python",
+  "-u",
+  "<ENGINES>\\make_edit.py",
+  "<PROJECT>\\takes\\Talk_take_02.mp4",
+  "--out",
+  "<BUILD>\\talk\\edit2",
+  "--shapes",
+  "16x9",
+  "--no-watch",
+  "--source",
+  "teleprompter",
+  "--look",
+  "my_look"
+ ],
+ "exit_code": 0,
+ "engine_commit": "e7a4e03",
+ "date": "2026-12-25",
+ "streams": "standard output only",
+ "stderr_lines": []
+}

@@ -1,0 +1,25 @@
+#@ transcript 1
+#@ kind: make_video
+#@ what: make_edit.py on a take that does not exist, exit 1. OLD ENGINE (Dec 7): today's engine words this refusal differently. Kept as an example of a traceback on the error stream
+#@ source: tests\build\logs\10_bad_missing_take.txt in the Take Editor's test scratch folder, recorded 2026-12-07
+#@ engine: the Take Editor as it was on 2026-12-07, BEFORE commit e7a4e03 (Dec 19). Wording may differ from today's engine
+#@ streams: standard output and the error stream are mixed in one file, in the order the shell saw them
+#@ changed: 4 absolute path(s) replaced by <BUILD>, <ENGINES> or <USER>; line ends made LF; the shell's timing lines removed. Nothing else
+#@ command: not recorded
+#@ exit: 1
+<ENGINES>\make_edit.py:43: SyntaxWarning: invalid escape sequence '\<'
+  ap.add_argument("--voice", help="a finished voice track to use as it is (fixed in another program from handoff\<name>_voice_raw.wav); same length as the edit")
+
+==== nope_take_01
+PLAN reading frames and audio...
+  File "<ENGINES>\plan_edit.py", line 82, in <module>
+    open(prep, "w").write(re.search(r"PREP .*", o).group(0))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+STEP FAILED (the full log is <BUILD>\proj\edit\_build\nope_take_01_log.txt):
+PLAN reading frames and audio...
+Traceback (most recent call last):
+  File "<ENGINES>\plan_edit.py", line 82, in <module>
+    open(prep, "w").write(re.search(r"PREP .*", o).group(0))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'group'
+EXIT 1

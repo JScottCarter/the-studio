@@ -1,0 +1,527 @@
+"""Subtitles for a teleprompter take: the script's words, timed to when they were actually spoken.
+
+    <tts>/.venv/Scripts/python.exe take_srt.py --wav take.wav --script script.txt --out take.srt
+        [--start 3.5] [--end 80.4] [--fix "allowed only two=only allowed two" ...]
+
+--wav    16 kHz mono wav of the take (see READ ME: Blender's aud module writes one)
+--start  seconds trimmed off the front in the edit; all times shift by this
+--fix    "script words=spoken words" when the reading differed from the script on purpose or by habit
+Uses Whisper small.en word timestamps (offline, tts\\hf-cache), then align_words.py for where each word really starts
+and ends. Delivery notes {..} and // are ignored. --words-out is described in docs/EDIT_DESCRIPTION.md.
+"""
+import argparse, difflib, re, wave
+import numpy as np
+from align_words import norm as plain_norm             # "é" counts as e
+from true_timing import without_muted_end, words_inside
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--wav", required=True)
+ap.add_argument("--script", required=True)
+ap.add_argument("--out", required=True)
+ap.add_argument("--start", type=float, default=0.0)
+ap.add_argument("--end", type=float, default=0.0)
+ap.add_argument("--fix", action="append", default=[])
+ap.add_argument("--max-chars", type=int, default=42)
+ap.add_argument("--from-speech", action="store_true",
+                help="no script (a free take): write down what was said and save it as --script")
+ap.add_argument("--words-out", help="also write every script word with its take time (JSON) for plan_edit.py")
+ap.add_argument("--auto-trim", action="store_true",
+                help="start --lead before the first word and end --hold after the last (prints TRIM <start> <end>)")
+ap.add_argument("--lead", type=float, default=1.0)
+ap.add_argument("--hold", type=float, default=1.0)
+a = ap.parse_args()
+
+text = "" if a.from_speech else open(a.script, encoding="utf-8").read()
+text = re.sub(r"\{[^}]*\}|//|\[[^\]]*\]", " ", text)
+text = re.sub(r"\s+", " ", text).strip()
+for f in a.fix:
+    src, dst = f.split("=", 1)
+    if src not in text:
+        raise SystemExit("--fix: '%s' not found in the script" % src)
+    text = text.replace(src, dst, 1)
+# a free take's words, written down before spacing was mended ("11 a .m.")
+text = re.sub(r"\b([ap]) \.m\b", r"\1.m", text)
+words = text.split(" ")
+norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower().replace("’", "'"))
+
+# word timestamps
+import torch
+from transformers import pipeline
+w = wave.open(a.wav)
+x = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768
+sr = w.getframerate()
+if w.getnchannels() > 1:
+    x = x.reshape(-1, w.getnchannels()).mean(axis=1)
+if sr != 16000:
+    # resample here (scipy): Whisper's own resampler goes through librosa/numba, which Smart App Control blocks
+    from math import gcd
+    from scipy.signal import resample_poly
+    g = gcd(sr, 16000)
+    x = resample_poly(x, 16000 // g, sr // g).astype(np.float32)
+    sr = 16000
+asr = pipeline("automatic-speech-recognition", model="openai/whisper-small.en",
+               device=0 if torch.cuda.is_available() else -1, chunk_length_s=25)
+
+
+def joined(chunks):
+    """The recogniser hands back "11", "a", ".m." and "two", "-minute". A piece that came without a space before it, and
+    starts with a sign, belongs to the word before it."""
+    out = []
+    for c in chunks:
+        t = c["text"]
+        if out and t.strip() and not t[0].isspace() and not t[0].isalnum() and out[-1]["text"].strip():
+            p = out[-1]; end = c["timestamp"][1]
+            out[-1] = dict(p, text=p["text"].rstrip() + t, timestamp=(p["timestamp"][0], p["timestamp"][1] if end is None else end))
+        else: out.append(c)
+    return out
+
+
+hear = lambda v: words_inside(joined(asr({"raw": v, "sampling_rate": sr}, return_timestamps="word")["chunks"]), len(v) / sr)
+total = len(x) / sr                            # the whole recording; what is listened to stops where the sound does
+x = without_muted_end(x, sr)
+chunks = hear(x)
+heard = [(c["text"].strip(), c["timestamp"][0], c["timestamp"][1]) for c in chunks]
+if a.from_speech:
+    # a free take: the script is what Whisper heard. Saved so it can be corrected by hand and the edit run again.
+    text = re.sub(r"\s+", " ", " ".join(h[0] for h in heard)).strip()
+    open(a.script, "w", encoding="utf-8").write(text + "\n")
+    words = text.split(" ")
+# only a real script can say that a phrase is meant to come twice; a free take's own words are no witness
+script_words = None if a.from_speech or re.search(r"(^|_)transcript\.txt$", a.script.replace("\\", "/").split("/")[-1]) else [plain_norm(w_) for w_ in words if plain_norm(w_)]
+
+# speech onset: Whisper stretches the first word back to 0, so clamp it to where the voice really starts
+win = sr // 50
+rms = np.sqrt(np.array([np.mean(x[i:i + win] ** 2) for i in range(0, len(x) - win, win)]))
+loud = rms > max(0.02, np.percentile(rms, 20) * 4)
+onset_after = lambda t: next((i * 0.02 for i in range(int(t / 0.02), len(loud)) if loud[i]), t)
+
+# ---- a line started again. He stops, waits, and reads the sentence from its start: the first try has to go. Whisper's
+# long pass often never hears one of the two tries (half a sentence, a long stop, then the
+# whole sentence again: only one try is heard, the word after it is hung over the stop, and both
+# tries stay in the video). So: every stretch of voice that carries no word is listened to again on its own, and a
+# run of words heard twice where the script has it once is a restart. Nothing here changes a take without one.
+_voice = lambda t0, t1: float(loud[int(max(0, t0) / 0.02):int(max(0, t1) / 0.02)].sum()) * 0.02
+_same = lambda p, q: p == q or (min(len(p), len(q)) >= 4 and difflib.SequenceMatcher(None, p, q).ratio() >= 0.75)
+
+
+def _split_cannot(H):
+    """"cannot" heard where the script writes "can not": two words, so the two line up"""
+    sn = [norm(w) for w in words]
+    if "cannot" in sn or not any(p == "can" and q == "not" for p, q in zip(sn, sn[1:])): return H
+    out = []
+    for w_, t0_, t1_ in H:
+        if norm(w_) == "cannot":
+            m_ = (t0_ + (t1_ if t1_ else t0_ + 0.3)) / 2
+            out += [("can", t0_, m_), ("not" + w_[len(w_.rstrip(".,;:!?")):], m_, t1_)]
+        else: out.append((w_, t0_, t1_))
+    return out
+
+
+def _rehear(H):
+    """words in the voice that Whisper's long pass skipped, each island of voice heard alone"""
+    add = []
+    for k_ in range(len(H) - 1):
+        g0 = H[k_][1] + 0.3 + 0.09 * len(norm(H[k_][0])); g1 = H[k_ + 1][1]
+        if g1 - g0 < 1.0 or _voice(g0, g1) < 0.6: continue
+        i_, n_, isl = int(g0 / 0.02), min(len(loud), int(g1 / 0.02)), []
+        while i_ < n_:
+            if not loud[i_]: i_ += 1; continue
+            j_ = i_
+            while j_ < n_ and loud[j_]: j_ += 1
+            if isl and i_ * 0.02 - isl[-1][1] < 0.8: isl[-1][1] = j_ * 0.02
+            else: isl.append([i_ * 0.02, j_ * 0.02])
+            i_ = j_
+        for a0, a1 in isl:
+            if _voice(a0, a1) < 0.5: continue
+            if a1 >= g1 - 0.3:
+                # it runs into the next word: a clip that stops inside a phrase makes Whisper loop ("we cannot dedicate"
+                # three times). Listen on to the next real silence, and let this hearing stand for that stretch.
+                e_, quiet = int(g1 / 0.02), 0
+                while e_ < len(loud) and quiet < 25 and e_ * 0.02 < g1 + 12:
+                    quiet = 0 if loud[e_] else quiet + 1; e_ += 1
+                a1 = (e_ - quiet) * 0.02
+            c0, c1 = max(0.0, a0 - 0.25), min(len(x) / sr, a1 + 0.25)
+            sub = hear(x[int(c0 * sr):int(c1 * sr)])
+            got = [(c["text"].strip(), c["timestamp"][0] + c0, (c["timestamp"][1] or c["timestamp"][0] + 0.2) + c0)
+                   for c in sub if c["timestamp"][0] is not None and norm(c["text"])]
+            if got: print("heard again %.1f-%.1f s (voice with no word on it): \"%s\"" % (c0, c1, " ".join(g[0] for g in got)[:110]))
+            add.append((c0, c1, got))
+    return add
+
+
+def _mono(H):
+    """Whisper's long pass sometimes gives a stretch twice where two of its chunks overlap (the times step back).
+    The later hearing stands."""
+    out = []
+    for g in H:
+        if g[1] is None: continue
+        if out and g[1] < out[-1][1] - 0.5:
+            while out and out[-1][1] >= g[1] - 0.01: out.pop()
+        out.append(g)
+    return out
+
+
+def _find_restart(H):
+    """(ja, jb): H[ja:jb] is a try he gave up, read again from H[jb]. None when the take has none."""
+    s_ = [norm(w) for w in words]; h_ = [norm(g[0]) for g in H]
+    ops = difflib.SequenceMatcher(None, s_, h_, autojunk=False).get_opcodes()
+    regs = []                                   # where the two differ, joined across up to 4 words that agree
+    for op, i1, i2, j1, j2 in ops:
+        if op == "equal": continue
+        if regs and i1 - regs[-1][1] <= 4: regs[-1][1] = i2; regs[-1][3] = j2
+        else: regs.append([i1, i2, j1, j2])
+    for i1, i2, j1, j2 in regs:
+        if (j2 - j1) - (i2 - i1) < 3: continue  # the heard side must have at least 3 words the script does not
+        i_, j_ = i2, j2                         # back from where they agree again: how far back did he go?
+        while i_ > 0 and j_ > j1 and _same(s_[i_ - 1], h_[j_ - 1]): i_ -= 1; j_ -= 1
+        best = None                             # the same words, earlier: the try he gave up starts there
+        for c_ in range(max(0, j_ - 80), j_):
+            n_ = 0
+            while c_ + n_ < j_ and j_ + n_ < len(h_) and _same(h_[c_ + n_], h_[j_ + n_]): n_ += 1
+            if n_ >= 3 and (best is None or n_ >= best[0]): best = (n_, c_)
+        if not best: continue
+        ja, jb = best[1], j_
+        if H[jb][1] - H[ja][1] > 120 or _voice(H[ja][1], H[jb][1]) < 0.08 * (jb - ja): continue
+        return ja, jb
+    return None
+
+
+def _edge(t):
+    """the end of the silence nearest t: where the voice really starts"""
+    i0, i1 = int(max(0, t - 0.5) / 0.02), min(len(loud), int((t + 0.4) / 0.02))
+    best, j_ = (0, 0), i0
+    while j_ < i1:
+        if loud[j_]: j_ += 1; continue
+        e_ = j_
+        while e_ < i1 and not loud[e_]: e_ += 1
+        if e_ - j_ > best[1] - best[0]: best = (j_, e_)
+        j_ = e_
+    return best[1] * 0.02 if best[1] - best[0] >= 8 else t
+
+
+restarts = []
+if not a.from_speech:
+    heard = _split_cannot(_mono(heard))
+    try:
+        _H = list(heard)
+        for _c0, _c1, _got in _rehear(heard):
+            _H = [g for g in _H if not (_c0 <= g[1] < _c1)] + _split_cannot(_got)
+        _H.sort(key=lambda g: g[1])
+        _H = [(g[0], g[1], min(g[2] or g[1] + 0.2, _H[q + 1][1]) if q + 1 < len(_H) else g[2]) for q, g in enumerate(_H)]
+        for _n in range(8):
+            _r = _find_restart(_H)
+            if not _r: break
+            _t0, _t1 = _edge(_H[_r[0]][1]), _edge(_H[_r[1]][1])
+            restarts.append([round(_t0, 2), round(_t1, 2), " ".join(g[0] for g in _H[_r[0]:_r[1]])])
+            print("started again at %.1f s: the first try (%.1f-%.1f s) is left out: \"%s\"" % (_t1, _t0, _t1, restarts[-1][2][:90]))
+            del _H[_r[0]:_r[1]]
+        if restarts:                            # only then are the words heard again used: a take without one is untouched
+            _near = lambda t: any(r[0] - 30 <= t <= r[1] + 30 for r in restarts)
+            _was = set((g[0], g[1]) for g in heard)          # (a word's end may have been trimmed to the next word's start)
+            heard = [g for g in _H if (g[0], g[1]) in _was or _near(g[1])]
+            # the voice of a try that is cut out is not the script's voice: every later pass that times words from the
+            # sound (the spread over the voice, the literal model, the snap to a pause) must not find it
+            loud = np.array(loud, dtype=bool)
+            for _r0, _r1, _ in restarts: loud[int(_r0 / 0.02):int(_r1 / 0.02)] = False
+    except Exception as _e:
+        restarts = []
+        print("restart check skipped (%s)" % str(_e).splitlines()[0][:120])
+
+# map script words to heard words
+times = [None] * len(words)
+seen = [None] * len(words)              # what Whisper heard for each word: True (the same), its own word, or None (nothing)
+sm = difflib.SequenceMatcher(None, [norm(w) for w in words], [norm(h[0]) for h in heard], autojunk=False)
+for op, i1, i2, j1, j2 in sm.get_opcodes():
+    if op == "equal" or (op == "replace" and i2 - i1 == j2 - j1):
+        for k in range(i2 - i1):
+            times[i1 + k] = [heard[j1 + k][1], heard[j1 + k][2]]; seen[i1 + k] = op == "equal" or heard[j1 + k][0]
+    elif op == "replace" and j2 > j1 and abs((i2 - i1) - (j2 - j1)) <= 2:
+        # nearly the same count (a slip, a contraction): spread the span evenly. A big mismatch is left unheard:
+        # squeezing a skipped title line into the one word heard next to it puts captions where nothing was said.
+        s0, s1 = heard[j1][1], heard[j2 - 1][2]
+        for k in range(i2 - i1):
+            times[i1 + k] = [s0 + (s1 - s0) * k / (i2 - i1), s0 + (s1 - s0) * (k + 1) / (i2 - i1)]
+            seen[i1 + k] = " ".join(h[0] for h in heard[j1:j2]) if i2 - i1 == 1 else ""
+# Whisper's long-form pass sometimes skips a whole stretch. Re-listen to each gap of 3+ unheard script words on a
+# short clip covering just that gap, and time those words from it.
+k = 0
+while k < len(words):
+    if times[k] is not None:
+        k += 1; continue
+    e = k
+    while e < len(words) and times[e] is None:
+        e += 1
+    if e - k >= 2:
+        t0 = (times[k - 1][1] if k > 0 else 0.0) - 0.3
+        t1 = (times[e][0] if e < len(words) else len(x) / sr) + 0.3
+        t0 = max(0.0, t0)
+        seg = x[int(t0 * sr):int(t1 * sr)]
+        sub = hear(seg)
+        sh = [(c["text"].strip(), c["timestamp"][0] + t0, (c["timestamp"][1] or c["timestamp"][0]) + t0) for c in sub if c["timestamp"][0] is not None]
+        sm2 = difflib.SequenceMatcher(None, [norm(w) for w in words[k:e]], [norm(h[0]) for h in sh], autojunk=False)
+        got = 0
+        for op, i1, i2, j1, j2 in sm2.get_opcodes():
+            if op == "equal" or (op == "replace" and i2 - i1 == j2 - j1):
+                for q in range(i2 - i1):
+                    times[k + i1 + q] = [sh[j1 + q][1], sh[j1 + q][2]]; got += 1
+                    seen[k + i1 + q] = op == "equal" or sh[j1 + q][0]
+            elif op == "replace" and j2 > j1 and abs((i2 - i1) - (j2 - j1)) <= 2:      # heard differently (a slip, an old word): share the span
+                s0, s1 = sh[j1][1], sh[j2 - 1][2]
+                for q in range(i2 - i1):
+                    times[k + i1 + q] = [s0 + (s1 - s0) * q / (i2 - i1), s0 + (s1 - s0) * (q + 1) / (i2 - i1)]; got += 1
+                    seen[k + i1 + q] = " ".join(h[0] for h in sh[j1:j2]) if i2 - i1 == 1 else ""
+        print("re-listened %.1f-%.1f s: timed %d of %d skipped words" % (t0, t1, got, e - k))
+    k = e
+# Words Whisper never heard. Either they were not said (a title line skipped, a paragraph dropped): then they must
+# not get captions. Or Whisper lost the thread: then they share the time between their neighbours evenly, which is
+# close. The sound decides: words need about 0.15 s of voice each.
+speech = lambda t0, t1: float(loud[int(max(0, t0) / 0.02):int(max(0, t1) / 0.02)].sum()) * 0.02
+unspoken = []
+k = 0
+while k < len(words):
+    if times[k] is not None:
+        k += 1; continue
+    e = k
+    while e < len(words) and times[e] is None:
+        e += 1
+    prev = next((times[j][1] for j in range(k - 1, -1, -1) if times[j]), 0.0)
+    nxt = next((times[j][0] for j in range(e, len(words)) if times[j]), len(x) / sr)
+    n = e - k
+    # Only the ends of the script (a title or sign-off he skipped) and long stretches are ever dropped. A few words in
+    # the middle that Whisper lost were almost always said: leaving them out of the captions is the worse mistake.
+    at_end = k == 0 or e == len(words)
+    if (at_end and n >= 3 and speech(prev, nxt) < 0.15 * n) or (n >= 8 and speech(prev, nxt) < 0.08 * n):
+        unspoken.append((k, e))
+    else:
+        nxt = max(nxt, prev + 0.05 * n)
+        for q in range(n):
+            times[k + q] = [prev + (nxt - prev) * q / n, prev + (nxt - prev) * (q + 1) / n]
+    k = e
+not_said = [" ".join(words[k:e]) for k, e in unspoken]
+for k, e in reversed(unspoken):
+    print("not spoken, left out of the captions: \"%s\"" % " ".join(words[k:e])[:90])
+    del words[k:e]; del times[k:e]; del seen[k:e]
+if not words:
+    raise SystemExit("take_srt: none of the script was heard in this take")
+if times[0][1] - times[0][0] > 1.0:            # first word stretched back over the countdown: find where it starts
+    times[0][0] = onset_after(times[0][1] - 1.0)
+if a.start or times[0][0] < 0.5:
+    times[0][0] = max(times[0][0], onset_after(max(a.start, 0.0)))
+    times[0][1] = max(times[0][1], times[0][0] + 0.1)
+for k in range(1, len(times)):                 # keep monotonic
+    times[k][0] = max(times[k][0], times[k - 1][0])
+    times[k][1] = max(times[k][1], times[k][0] + 0.05)
+# Where Whisper lost the thread it packs a run of words into a blink and leaves the word after them hanging over
+# seconds of speech (Dec 5: nine words in 0.3 s, then "of an absolute" for 7 s). The sound knows better: every word
+# needs voice in proportion to its length. Runs that are starved of voice next to words drowning in it are spread
+# over the voice that is really there.
+_cum = np.concatenate([[0.0], np.cumsum(loud.astype(np.float64)) * 0.02])            # seconds of voice up to each 20 ms step
+_C = lambda t: float(np.interp(t, np.arange(len(_cum)) * 0.02, _cum))
+_wt = np.array([len(re.sub(r"[^A-Za-z0-9']", "", w)) + 2.0 for w in words])
+_st = [t[0] for t in times] + [times[-1][1]]
+_d = np.array([_C(_st[k + 1]) - _C(_st[k]) for k in range(len(words))])
+_rate = float(np.median(_d / _wt))
+_starved = _d < 0.25 * _rate * _wt
+_bloated = _d > 3.0 * _rate * _wt + 0.6
+_bad = np.where(_starved | _bloated)[0]
+_fixed = 0
+k = 0
+while k < len(_bad):
+    e = k
+    while e + 1 < len(_bad) and _bad[e + 1] - _bad[e] <= 3: e += 1
+    i0, i1 = max(0, _bad[k] - 1), min(len(words), _bad[e] + 2)
+    if _starved[i0:i1].any() and _bloated[i0:i1].any() and i1 - i0 >= 3:
+        c0, c1 = _C(_st[i0]), _C(_st[i1]); grid = np.arange(len(_cum)) * 0.02
+        share = np.concatenate([[0.0], np.cumsum(_wt[i0:i1])]) / _wt[i0:i1].sum()
+        new = [float(np.interp(c0 + (c1 - c0) * s_, _cum, grid)) for s_ in share]        # voice time back to clock time
+        new[0], new[-1] = _st[i0], _st[i1]
+        for q in range(i1 - i0):
+            times[i0 + q] = [new[q], max(new[q] + 0.05, new[q + 1])]
+        _fixed += 1
+        print("retimed from the sound: \"%s\" (%.1f-%.1f s)" % (" ".join(words[i0:i1])[:70], _st[i0], _st[i1]))
+    k = e + 1
+for k in range(1, len(times)):
+    times[k][0] = max(times[k][0], times[k - 1][0]); times[k][1] = max(times[k][1], times[k][0] + 0.05)
+# WHEN, from the sound (align_words.py): the letters of these words are lined up with what the second model hears, and
+# an edge beside a silence is read from the sound's level. A word the sound does not support keeps its rough time and is
+# marked, so nothing is cut on it. When that model is missing or fails, today's times stay and words.json says so.
+from align_words import align
+_ops = difflib.SequenceMatcher(None, [norm(w_) for w_ in words], [norm(h[0]) for h in heard], autojunk=False).get_opcodes()
+_extra = [(h[1], h[2] or h[1] + 0.2, h[0]) for op, i1, i2, j1, j2 in _ops if op == "insert" or (op == "replace" and j2 - j1 > i2 - i1 + 2)
+          for h in heard[j1:j2] if h[1] is not None]
+found = align(x, [{"w": w_, "t0": t_[0], "t1": t_[1], "seen": s_} for w_, t_, s_ in zip(words, times, seen)], _extra, restarts, script_words,
+              [(h[1], h[2] if h[2] is not None else h[1], h[0]) for h in heard if h[1] is not None])
+marks = found["words"]
+timing_note = ""
+if marks:
+    for k, m_ in enumerate(marks): times[k] = [m_["t0"], m_["t1"]]
+    print("word times from the sound: %d of %d words, %d with both edges in a silence" % (
+        sum(m_["from"] == "aligned" for m_ in marks), len(marks), sum(m_["cut_ok"] for m_ in marks)))
+else:
+    timing_note = "The exact word times could not be measured. The rough times are used."
+    print(timing_note + " (" + found["why"] + ")")
+if found["repeats"]: print("said twice: %d places, listed for you to choose" % sum(not any(r[0] == p["t0"] for r in restarts) for p in found["repeats"]))
+# Without them, a second opinion on WHEN: Whisper hangs a small word ("and", "For", "to") on the end of the phrase before a pause,
+# seconds before he says it, and the caption that starts with it comes up early (Dec 5 review: "and of Right" 2.4 s
+# early). The literal model (wav2vec2, literal_words.py) times each sound where it is. Where both agree on the word
+# and disagree on the time by more than 0.3 s, the literal time is used.
+if not marks:
+    try:
+        import os as _os, sys as _sys
+        _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+        from literal_words import literal_words as _lit
+        _lw = [(t0_, t1_, norm(w_)) for t0_, t1_, w_ in _lit(x, sr) if norm(w_) and not any(r[0] - 0.1 <= t0_ < r[1] - 0.1 for r in restarts)]
+        _sm = difflib.SequenceMatcher(None, [norm(w_) for w_ in words], [w_[2] for w_ in _lw], autojunk=False)
+        _moved = 0
+        for _op, _i1, _i2, _j1, _j2 in _sm.get_opcodes():
+            if _op != "equal" or _i2 - _i1 < 2: continue           # a lone matching word may be the wrong "and"
+            for _q in range(_i2 - _i1):
+                _a, _b = _lw[_j1 + _q][0], _lw[_j1 + _q][1]
+                if abs(times[_i1 + _q][0] - _a) > 0.3:
+                    times[_i1 + _q] = [_a - 0.04, max(_b, _a + 0.08)]; _moved += 1
+                elif times[_i1 + _q][1] - _b > 0.5:                 # the end ran on over a pause
+                    times[_i1 + _q][1] = _b + 0.1
+        print("checked against the literal model: %d word times moved" % _moved)
+        for k in range(1, len(times)):
+            times[k][0] = max(times[k][0], times[k - 1][0]); times[k][1] = max(times[k][1], times[k][0] + 0.05)
+            times[k - 1][1] = min(times[k - 1][1], max(times[k - 1][0] + 0.05, times[k][0])) if times[k][0] - times[k - 1][0] > 0.05 else times[k - 1][1]
+    except Exception as _e:
+        print("literal time check skipped (%s)" % str(_e).splitlines()[0][:120])
+# A word Whisper stretched back over a pause starts its caption seconds before he says it (Dec 5 review: "Free and
+# Independent States" on screen 2.4 s early). The sound decides: where a word's time holds a real silence, the word is
+# on the side with more voice.
+_snapped = 0
+for k in range(len(times)):
+    if marks and marks[k]["from"] == "aligned": continue
+    i0, i1 = int(times[k][0] / 0.02), min(len(loud), int(times[k][1] / 0.02))
+    if i1 - i0 < 30: continue                                   # under 0.6 s: no room for a pause
+    v = np.asarray(loud[i0:i1], dtype=bool)
+    best = (0, 0); j = 0                                         # the longest silence inside the word's time
+    while j < len(v):
+        if v[j]: j += 1; continue
+        e = j
+        while e < len(v) and not v[e]: e += 1
+        if e - j > best[1] - best[0]: best = (j, e)
+        j = e
+    g0, g1 = best
+    if g1 - g0 < 20: continue                                    # under 0.4 s is how he speaks
+    before, after = int(v[:g0].sum()), int(v[g1:].sum())
+    if after >= before and after >= 3:
+        times[k][0] = (i0 + g1) * 0.02 - 0.06; _snapped += 1
+        if k > 0: times[k - 1][1] = min(times[k - 1][1], max(times[k - 1][0] + 0.05, (i0 + g0) * 0.02 + 0.15))
+    elif before > after and before >= 3:
+        times[k][1] = (i0 + g0) * 0.02 + 0.12; _snapped += 1
+if _snapped: print("moved to the voice: %d words whose time ran over a pause" % _snapped)
+for k in range(1, len(times)):
+    times[k][0] = max(times[k][0], times[k - 1][0]); times[k][1] = max(times[k][1], times[k][0] + 0.05)
+for t in times: t[1] = min(t[1], total)         # the 0.05 s given to a word with no length must not pass the end
+if a.auto_trim:
+    a.start = round(max(0.0, times[0][0] - a.lead), 2)
+    a.end = round(min(total, times[-1][1] + a.hold), 2)
+    print("TRIM %.2f %.2f" % (a.start, a.end))
+if a.words_out:
+    import json
+    def _mark(k):
+        if marks: return {q: marks[k][q] for q in ("sure", "from", "cut_ok", "edge_ok")}
+        return {"from": "script", "sure": 0.0, "cut_ok": False} if seen[k] is None else {"from": "heard"}
+    json.dump({"version": 2, "start": a.start, "end": a.end, "timing": "aligned" if marks else "heard", "timing_note": timing_note,
+               "words": [dict({"w": wd, "t0": round(t[0], 3), "t1": round(t[1], 3)}, **_mark(k)) for k, (wd, t) in enumerate(zip(words, times))],
+               "repeats": found["repeats"], "counted": True,         # doubled words are counted against the script (patch 23)
+               "heard": [[h[0], round(h[1], 3), round(h[2] if h[2] is not None else h[1], 3)] for h in heard if h[1] is not None],
+               "not_said": not_said, "restarts": restarts},
+              open(a.words_out, "w", encoding="utf-8"))
+
+# cues: break at sentence ends, then commas, keeping each cue to 2 lines of max-chars and <= 6 s
+TITLES = ("Mr.", "Mrs.", "Ms.", "Dr.", "St.", "Jr.")          # a full stop that ends no sentence
+WEAK = {"mr", "mrs", "ms", "dr", "a", "an", "the", "our", "my", "his", "her", "their", "to", "of", "in", "on", "with", "and", "or", "but",
+        "that", "he", "she", "we", "i", "was", "is", "for", "at", "by", "from", "if", "when", "so",
+        # from a real review: lines that ended on "you", "next" or "because"
+        "you", "they", "this", "your", "next", "not", "as", "than", "into", "because", "have", "has", "had", "will", "can", "been", "are", "were"}
+cues, cur = [], []
+def flush(n=None):
+    """Close the cue; with n, close only its first n words and carry the rest into the next cue."""
+    global cur
+    if not cur:
+        return
+    n = len(cur) if n is None else n
+    cues.append(cur[:n]); cur = cur[n:]
+def cut_before(k):
+    """the start of what is cut out between word k - 1 and word k, or None"""
+    return next((r[0] for r in restarts if 0 < k < len(times) and times[k - 1][0] < r[1] - 0.1 <= times[k][0] + 0.25), None)
+def new_cue(k):
+    """No caption runs over a cut, and none waits on screen through a long stop"""
+    if cut_before(k) is not None: return True
+    return bool(marks) and len(cur) > 1 and marks[k - 1]["from"] == marks[k]["from"] == "aligned" and times[k][0] - times[k - 1][1] >= 1.2
+for k, wd in enumerate(words):
+    if cur and new_cue(k): flush()
+    cur.append(k)
+    txt = " ".join(words[i] for i in cur)
+    nxt_len = len(txt) + 1 + (len(words[k + 1]) if k + 1 < len(words) else 0)
+    dur = times[k][1] - times[cur[0]][0]
+    if wd.endswith((".", "?", "!")) and len(txt) > 12 and not (k + 1 < len(words) and wd.lstrip("\"'(\u201c\u2018") in TITLES) and not (
+            re.fullmatch(r"(?:[A-Za-z]\.){2,}", wd) and k + 1 < len(words) and words[k + 1][:1].islower()):      # "11 a.m. we" goes on
+        flush()
+    elif (nxt_len > a.max_chars * 2 or dur > 6) and not (
+            # let a sentence that ends within two words finish in this cue instead of orphaning "with him."
+            nxt_len <= a.max_chars * 2 + 6 and dur < 6.5 and
+            any(words[j].endswith((".", "?", "!")) for j in range(k + 1, min(k + 3, len(words))))):
+        # too long: break after the last comma in the cue if there is one, else before a weak word
+        commas = [i for i, j in enumerate(cur[:-1]) if words[j].endswith((",", ";", ":"))]
+        if commas and commas[-1] >= 2:
+            flush(commas[-1] + 1)
+        else:
+            cut = len(cur)
+            while cut > 3 and norm(words[cur[cut - 1]]) in WEAK:
+                cut -= 1
+            # He pauses at the end of a phrase. A clear pause in the last few words is a better place to break than
+            # the last word that fits ("...on this continent / a new nation", not "...a new / nation": Dec 11).
+            def _gap(c):
+                j = cur[c] if c < len(cur) else k + 1
+                return times[j][0] - times[cur[c - 1]][1] if j < len(times) else 9.0
+            _c = [c for c in range(max(3, len(cur) - 4), len(cur) + 1) if norm(words[cur[c - 1]]) not in WEAK]
+            if _c:
+                best_ = max(_c, key=_gap)
+                if _gap(best_) >= 0.15 and _gap(best_) > _gap(cut) + 0.08: cut = best_
+            flush(cut)
+    elif wd.endswith((",", ";", ":")) and len(txt) > a.max_chars * 1.1:
+        flush()
+flush()
+
+def two_lines(t):
+    if len(t) <= a.max_chars:
+        return t
+    ws = t.split(" "); best = None
+    for i in range(1, len(ws)):
+        l1, l2 = " ".join(ws[:i]), " ".join(ws[i:])
+        if len(l1) > a.max_chars + 4 or len(l2) > a.max_chars + 4:
+            continue
+        score = abs(len(l1) - len(l2)) - (12 if l1.endswith((",", ".", ";")) else 0) \
+            + (14 if norm(ws[i - 1]) in WEAK else 0) + 3 * (max(0, len(l1) - a.max_chars) + max(0, len(l2) - a.max_chars))
+        if best is None or score < best[0]:
+            best = (score, l1 + "\n" + l2)
+    if best is None:                                           # too long for two tidy lines: the most even split, never one long line
+        i = min(range(1, len(ws)), key=lambda i: abs(len(" ".join(ws[:i])) - len(" ".join(ws[i:]))))
+        return " ".join(ws[:i]) + "\n" + " ".join(ws[i:])
+    return best[1]
+
+def ts(s):
+    s = max(0.0, s); h = int(s // 3600); m = int(s % 3600 // 60); sec = s % 60
+    return "%02d:%02d:%06.3f" % (h, m, sec)
+
+end_limit = (a.end - a.start) if a.end else None
+out = []
+for n, c in enumerate(cues):
+    t0 = times[c[0]][0] - a.start
+    t1 = times[c[-1]][1] - a.start + 0.25
+    if n + 1 < len(cues):
+        t1 = min(t1, times[cues[n + 1][0]][0] - a.start - 0.04)
+    if end_limit:
+        t1 = min(t1, end_limit)
+    nxt0 = times[cues[n + 1][0]][0] - a.start - 0.02 if n + 1 < len(cues) else t0 + 0.8
+    gone = cut_before(cues[n + 1][0]) if n + 1 < len(cues) else None
+    if gone is not None: nxt0 = min(nxt0, gone - a.start); t1 = min(t1, nxt0)
+    t1 = max(t1, min(t0 + 0.8, max(nxt0, t0 + 0.2)))        # on screen 0.8 s if there is room, never over the next cue
+    out.append("%d\n%s --> %s\n%s\n" % (n + 1, ts(t0).replace(".", ","), ts(t1).replace(".", ","),
+                                       two_lines(" ".join(words[i] for i in c))))
+open(a.out, "w", encoding="utf-8").write("\n".join(out))
+print("wrote %d cues to %s" % (len(cues), a.out))

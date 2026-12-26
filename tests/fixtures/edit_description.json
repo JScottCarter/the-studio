@@ -1,0 +1,276 @@
+{
+ "version": 2,
+ "shape": "16x9",
+ "rate": [
+  30000,
+  1001
+ ],
+ "fps": 29.97002997002997,
+ "frame": [
+  1920,
+  1080
+ ],
+ "total_frames": 600,
+ "start": 3.003,
+ "total": 20.02,
+ "plan": {
+  "file": "Talk_take_01_edit.json",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ "inputs": [
+  {
+   "path": "C:/p/takes/Talk_take_01.mp4",
+   "size": 1000,
+   "mtime_ns": 1
+  },
+  {
+   "path": "C:/p/takes/Talk_take_02.mp4",
+   "size": 500,
+   "mtime_ns": 2
+  }
+ ],
+ "parts": [
+  {
+   "id": "p000",
+   "kind": "take",
+   "src": "C:/p/takes/Talk_take_01.mp4",
+   "graded": null,
+   "in": 90,
+   "n": 200,
+   "src_fps": 29.97002997002997,
+   "rec": 0,
+   "frames": 900,
+   "size": "wide",
+   "scale": 1.0,
+   "cx": 960.0,
+   "cy": 540.0,
+   "W": 1920,
+   "H": 1080,
+   "soft": null,
+   "color": null
+  },
+  {
+   "id": "p001",
+   "kind": "take",
+   "src": "C:/p/takes/Talk_take_01.mp4",
+   "graded": null,
+   "in": 320,
+   "n": 160,
+   "src_fps": 29.97002997002997,
+   "rec": 200,
+   "frames": 900,
+   "size": "wide",
+   "scale": 1.0,
+   "cx": 960.0,
+   "cy": 540.0,
+   "W": 1920,
+   "H": 1080,
+   "soft": {
+    "n": 5,
+    "src": "C:/p/takes/Talk_take_01.mp4",
+    "graded": null,
+    "in": 290,
+    "src_fps": 29.97002997002997,
+    "scale": 1.0,
+    "cx": 960.0,
+    "cy": 540.0,
+    "W": 1920,
+    "H": 1080
+   },
+   "color": null
+  },
+  {
+   "id": "p002",
+   "kind": "pick",
+   "src": "C:/p/takes/Talk_take_02.mp4",
+   "graded": null,
+   "in": 40,
+   "n": 150,
+   "src_fps": 25,
+   "rec": 360,
+   "frames": 400,
+   "size": "medium",
+   "scale": 1.38,
+   "cx": 950.0,
+   "cy": 480.0,
+   "W": 1920,
+   "H": 1080,
+   "soft": null,
+   "color": {
+    "gain": [
+     1.03,
+     1.0,
+     0.97
+    ],
+    "gamma": 1.0
+   }
+  },
+  {
+   "id": "p003",
+   "kind": "take",
+   "src": "C:/p/takes/Talk_take_01.mp4",
+   "graded": null,
+   "in": 600,
+   "n": 90,
+   "src_fps": 29.97002997002997,
+   "rec": 510,
+   "frames": 900,
+   "size": "wide",
+   "scale": 1.0,
+   "cx": 960.0,
+   "cy": 540.0,
+   "W": 1920,
+   "H": 1080,
+   "soft": null,
+   "color": null
+  }
+ ],
+ "segs": [
+  [
+   "take",
+   3.003,
+   9.676333333333334,
+   null,
+   null,
+   0.0
+  ],
+  [
+   "take",
+   10.677333333333333,
+   16.016,
+   null,
+   null,
+   6.673333333333333
+  ],
+  [
+   "pick",
+   1.6,
+   6.605,
+   0,
+   [
+    16.016,
+    20.02
+   ],
+   12.012
+  ],
+  [
+   "take",
+   20.02,
+   23.023,
+   null,
+   null,
+   17.017
+  ]
+ ],
+ "soft": [
+  {
+   "rec": 200,
+   "in": 290,
+   "n": 5
+  }
+ ],
+ "voice": "C:/p/edit_v001/_build/Talk_take_01_16x9_voice_polished.wav",
+ "voice_raw": "C:/p/edit_v001/_build/Talk_take_01_16x9_voice_raw.wav",
+ "sound": {
+  "rate": 48000,
+  "pieces": [
+   {
+    "kind": "take",
+    "src": "C:/p/takes/Talk_take_01.mp4",
+    "s0": 3.003,
+    "s1": 9.676333333333334,
+    "at": 0,
+    "n": 320320,
+    "gain_db": 0.0,
+    "eq": [],
+    "lead": 0,
+    "tail": 720
+   },
+   {
+    "kind": "take",
+    "src": "C:/p/takes/Talk_take_01.mp4",
+    "s0": 10.677333333333333,
+    "s1": 16.016,
+    "at": 320320,
+    "n": 256256,
+    "gain_db": 0.0,
+    "eq": [],
+    "lead": 720,
+    "tail": 720
+   },
+   {
+    "kind": "pick",
+    "src": "C:/p/takes/Talk_take_02.mp4",
+    "s0": 1.6,
+    "s1": 6.605,
+    "at": 576576,
+    "n": 240240,
+    "gain_db": 1.5,
+    "eq": [],
+    "lead": 720,
+    "tail": 720
+   },
+   {
+    "kind": "take",
+    "src": "C:/p/takes/Talk_take_01.mp4",
+    "s0": 20.02,
+    "s1": 23.023,
+    "at": 816816,
+    "n": 144144,
+    "gain_db": 0.0,
+    "eq": [],
+    "lead": 720,
+    "tail": 0
+   }
+  ],
+  "voice_final": "C:/p/edit_v001/_build/Talk_take_01_16x9_voice_polished.wav",
+  "voice_kind": "polished"
+ },
+ "captions": {
+  "cues": [
+   {
+    "t0": 0.4,
+    "t1": 3.0,
+    "lines": [
+     "The first words of the talk,"
+    ],
+    "take": 3.4
+   },
+   {
+    "t0": 3.1,
+    "t1": 6.4,
+    "lines": [
+     "said once and clearly."
+    ],
+    "take": 6.1
+   },
+   {
+    "t0": 7.0,
+    "t1": 11.5,
+    "lines": [
+     "Then new wording",
+     "the speaker chose."
+    ],
+    "take": 11.0
+   },
+   {
+    "t0": 12.2,
+    "t1": 16.6,
+    "lines": [
+     "A line read again later."
+    ],
+    "take": 16.2
+   }
+  ],
+  "burned": false
+ },
+ "vignette": [
+  -20,
+  50
+ ],
+ "fade_out": 15,
+ "rendered": true,
+ "notes": [
+  "pickup 1"
+ ]
+}

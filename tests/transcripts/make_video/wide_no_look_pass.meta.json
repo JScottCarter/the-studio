@@ -1,0 +1,60 @@
+{
+ "kind": "make_video",
+ "case": "wide_no_look_pass",
+ "written_by_hand": true,
+ "note": "No engine printed this. The recording does not exist, and every figure is invented.",
+ "command": [
+  "<TOOLS>\\tts\\.venv\\Scripts\\python.exe",
+  "-u",
+  "<ENGINES>\\make_edit.py",
+  "<PROJECT>\\takes\\Talk_take_01.mp4",
+  "--out",
+  "<BUILD>\\talk\\edit",
+  "--shapes",
+  "16x9",
+  "--no-watch",
+  "--source",
+  "teleprompter",
+  "--no-grade"
+ ],
+ "exit_code": 0,
+ "engine_commit": "e7a4e03",
+ "date": "2026-12-25",
+ "streams": "standard output only",
+ "stderr_lines": [],
+ "steps": [
+  {
+   "step": "evaluate",
+   "at": 0.0,
+   "seconds": 10.0
+  },
+  {
+   "step": "plan",
+   "at": 10.0,
+   "seconds": 50.0
+  },
+  {
+   "step": "render_16x9",
+   "at": 60.0,
+   "seconds": 45.0
+  },
+  {
+   "step": "check",
+   "at": 105.0,
+   "seconds": 15.0
+  }
+ ],
+ "seconds": 120.0,
+ "environment": {
+  "set": {
+   "TELEPROMPTER_BLENDER": "<TOOLS>\\blender-5.2.3\\blender.exe",
+   "LOCALAPPDATA": "<BUILD>\\_work\\localappdata",
+   "TELEPROMPTER_DEPTH": "<BUILD>\\_work\\depth",
+   "HF_HOME": "<TOOLS>\\tts\\hf-cache",
+   "HF_HUB_OFFLINE": "1",
+   "PYTHONIOENCODING": "utf-8",
+   "PYTHONUNBUFFERED": "1",
+   "PYTHONDONTWRITEBYTECODE": "1"
+  }
+ }
+}

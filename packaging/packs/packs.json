@@ -1,0 +1,1636 @@
+{
+ "schema": 1,
+ "read_on": "2026-12-19",
+ "about": "What the first run downloads. Read by studio/setup/packs.py. Every address, size and SHA-256 was read from the public page named beside it on the date given; no listed file was itself fetched, except ffmpeg. A value that could not be verified is null with 'not verified' in the note. See README.md in this folder.",
+ "machines": {
+  "windows_nvidia": "Windows 10 or 11, Intel or AMD processor, NVIDIA graphics card",
+  "windows_cpu": "Windows 10 or 11, Intel or AMD processor, no NVIDIA card",
+  "mac_arm": "Mac with Apple Silicon"
+ },
+ "packs": [
+  {
+   "name": "engine_site",
+   "label": "The editing engine (PyTorch and its parts)",
+   "version": "torch-2.8.0-set-1",
+   "source": "pytorch.org and pypi.org",
+   "needed_for": "making a video",
+   "page": "https://download.pytorch.org/whl/cu128/torch/ , https://download.pytorch.org/whl/cpu/torch/ , https://pypi.org/pypi/<name>/<version>/json",
+   "read_on": "2026-12-19",
+   "tested": false,
+   "note": "PyTorch 2.8.0 for Python 3.13 is the version the engines run with today (the newest on the cu128 index is 2.11.0; the newest plain-processor one is 2.16.0). The other parts were worked out by packaging/packs/find_parts.py from each part's published list of needs, at the versions in the working engine environment. unpacked_bytes were read from the archives' own lists by packaging/packs/measure.py on 2026-12-24. They leave out PyTorch's headers and .lib files, which the Studio does not unpack (studio/setup/unpack.py, for_builders). The version without NVIDIA was installed this way on a Windows 11 virtual machine and on GitHub's Windows machine that day; the NVIDIA one has not been. NOT VERIFIED: whether Smart App Control lets every library in these files load is risk 1's open check.",
+   "builds": [
+    {
+     "machines": [
+      "windows_nvidia"
+     ],
+     "target": "runtime/engine-site",
+     "unpacked_bytes": 4818696891,
+     "probe": [
+      "torch/__init__.py",
+      "numpy/__init__.py",
+      "scipy/__init__.py",
+      "PIL/__init__.py",
+      "transformers/__init__.py",
+      "huggingface_hub/__init__.py",
+      "safetensors/__init__.py"
+     ],
+     "files": [
+      {
+       "name": "torch-2.8.0+cu128-cp313-cp313-win_amd64.whl",
+       "address": "https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp313-cp313-win_amd64.whl",
+       "size": 3461390892,
+       "sha256": "9e20646802b7fc295c1f8b45fefcfc9fb2e4ec9cbe8593443cd2b9cc307c8405",
+       "unpack": "wheel",
+       "page": "https://download.pytorch.org/whl/cu128/torch/",
+       "note": "Address and SHA-256 from the index page; size from the server's answer to a header-only request (Content-Length). The file itself was not fetched."
+      },
+      {
+       "name": "annotated_doc-0.0.5-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/3e/30/e900b21425a860e195f32e37657aa1f7c7f2b1bfb26f03ca209b90933c06/annotated_doc-0.0.5-py3-none-any.whl",
+       "size": 5302,
+       "sha256": "117bac03a25ede5df5440e855b32d556049ca169ead221505badf432fed4b101",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/annotated-doc/0.0.5/json"
+      },
+      {
+       "name": "anyio-4.16.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl",
+       "size": 134521,
+       "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/anyio/4.16.0/json"
+      },
+      {
+       "name": "certifi-2026.10.23-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/32/d1/a3652fe2c19134d0d15922177821d863cbd7e842d53a21bbe7e8e3a1b5ac/certifi-2026.10.23-py3-none-any.whl",
+       "size": 135082,
+       "sha256": "e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/certifi/2026.10.23/json"
+      },
+      {
+       "name": "click-8.5.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/58/50/6c0d534c5f134586a8e1ba4e330569e32f057e33372ae556463212fb4cd3/click-8.5.0-py3-none-any.whl",
+       "size": 125251,
+       "sha256": "255bc9599cf7748b4b1a446ccc735421bd08a2ae529a8b88597d3de5664ee360",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/click/8.5.0/json"
+      },
+      {
+       "name": "colorama-0.4.6-py2.py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl",
+       "size": 25335,
+       "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/colorama/0.4.6/json"
+      },
+      {
+       "name": "filelock-4.2.4-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/e0/1b/5e74289a1878e666bb4b65fe5805a04cafcac2aa5f519ef1ead67ef91c56/filelock-4.2.4-py3-none-any.whl",
+       "size": 162475,
+       "sha256": "301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/filelock/4.2.4/json"
+      },
+      {
+       "name": "fsspec-2026.9.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+       "size": 221738,
+       "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/fsspec/2026.9.0/json"
+      },
+      {
+       "name": "h11-0.16.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl",
+       "size": 37515,
+       "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/h11/0.16.0/json"
+      },
+      {
+       "name": "hf_xet-1.8.0-cp38-abi3-win_amd64.whl",
+       "address": "https://files.pythonhosted.org/packages/97/4d/2c76a992b370ff77d0b5219275779f8c9a7dabb8ee649deb265dfed84d0f/hf_xet-1.8.0-cp38-abi3-win_amd64.whl",
+       "size": 3911559,
+       "sha256": "92188598dedc1e1f5609bd718d4db8687a6c89915553912571e2f587892eecec",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/hf-xet/1.8.0/json"
+      },
+      {
+       "name": "httpcore-1.0.9-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/7e/f5/f66802a942d491edb555dd61e3a9961140fd64c90bce1eafd741609d334d/httpcore-1.0.9-py3-none-any.whl",
+       "size": 78784,
+       "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/httpcore/1.0.9/json"
+      },
+      {
+       "name": "httpx-0.28.1-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/2a/39/e50c7c3a983047577ee07d2a9e53faf5a69493943ec3f6a384bdc792deb2/httpx-0.28.1-py3-none-any.whl",
+       "size": 73517,
+       "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/httpx/0.28.1/json"
+      },
+      {
+       "name": "huggingface_hub-1.33.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/fc/16/963096d224b80909432dc16561a615fd33d2d13beef3ce4c63fa25e40867/huggingface_hub-1.33.0-py3-none-any.whl",
+       "size": 846435,
+       "sha256": "04e434b06e100eddbce9a6e817d72693a7884b10a79bd67ab48080d5c07eb899",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/huggingface-hub/1.33.0/json"
+      },
+      {
+       "name": "idna-3.20-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl",
+       "size": 69583,
+       "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/idna/3.20/json"
+      },
+      {
+       "name": "jinja2-3.1.6-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+       "size": 134899,
+       "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/jinja2/3.1.6/json"
+      },
+      {
+       "name": "markdown_it_py-4.2.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/b3/81/4da04ced5a082363ecfa159c010d200ecbd959ae410c10c0264a38cac0f5/markdown_it_py-4.2.0-py3-none-any.whl",
+       "size": 91687,
+       "sha256": "9f7ebbcd14fe59494226453aed97c1070d83f8d24b6fc3a3bcf9a38092641c4a",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/markdown-it-py/4.2.0/json"
+      },
+      {
+       "name": "markupsafe-3.0.3-cp313-cp313-win_amd64.whl",
+       "address": "https://files.pythonhosted.org/packages/05/73/c4abe620b841b6b791f2edc248f556900667a5a1cf023a6646967ae98335/markupsafe-3.0.3-cp313-cp313-win_amd64.whl",
+       "size": 15113,
+       "sha256": "9a1abfdc021a164803f4d485104931fb8f8c1efd55bc6b748d2f5774e78b62c5",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/markupsafe/3.0.3/json"
+      },
+      {
+       "name": "mdurl-0.1.2-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl",
+       "size": 9979,
+       "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/mdurl/0.1.2/json"
+      },
+      {
+       "name": "mpmath-1.3.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+       "size": 536198,
+       "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/mpmath/1.3.0/json"
+      },
+      {
+       "name": "networkx-3.7-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl",
+       "size": 2142205,
+       "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/networkx/3.7/json"
+      },
+      {
+       "name": "numpy-2.5.4-cp313-cp313-win_amd64.whl",
+       "address": "https://files.pythonhosted.org/packages/90/8c/140a40398a66b4471211be1affdb6ed24c486d581bd28d07b7f2fcb69540/numpy-2.5.4-cp313-cp313-win_amd64.whl",
+       "size": 12566113,
+       "sha256": "8b4d2fd2d34e5f8c9235ee787de5631a37a28402b15cb80814df973d2be54129",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/numpy/2.5.4/json"
+      },
+      {
+       "name": "packaging-26.3-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/63/34/ba1c580383c9eada3711951fef0795c80b829a078d72188184bcab9dd527/packaging-26.3-py3-none-any.whl",
+       "size": 129956,
+       "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/packaging/26.3/json"
+      },
+      {
+       "name": "pillow-13.0.0-cp313-cp313-win_amd64.whl",
+       "address": "https://files.pythonhosted.org/packages/d7/ed/1b16fb66a37e1b9e41370b93b2c614c7da761a5b2a41dc333f7af4639962/pillow-13.0.0-cp313-cp313-win_amd64.whl",
+       "size": 7284777,
+       "sha256": "9dda0788a9932776a75d8bcc020076edc308ce2508b51f6739a45e3158b3fc42",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/pillow/13.0.0/json"
+      },
+      {
+       "name": "pygments-2.21.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl",
+       "size": 1250147,
+       "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/pygments/2.21.0/json"
+      },
+      {
+       "name": "pyyaml-6.0.3-cp313-cp313-win_amd64.whl",
+       "address": "https://files.pythonhosted.org/packages/97/c9/39d5b874e8b28845e4ec2202b5da735d0199dbe5b8fb85f91398814a9a46/pyyaml-6.0.3-cp313-cp313-win_amd64.whl",
+       "size": 154090,
+       "sha256": "79005a0d97d5ddabfeeea4cf676af11e647e41d81c9a7722a193022accdb6b7c",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/pyyaml/6.0.3/json"
+      },
+      {
+       "name": "regex-2026.9.29-cp313-cp313-win_amd64.whl",
+       "address": "https://files.pythonhosted.org/packages/80/a7/bf93a3a6afa5f7bc16b7afb94ae581b01cae620b8ad56bd8f9572a985959/regex-2026.9.29-cp313-cp313-win_amd64.whl",
+       "size": 280307,
+       "sha256": "61956f074ecd123f55adca68ee3eab46e6a07ad3f8e64e6db95dfacb444f55c4",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/regex/2026.9.29/json"
+      },
+      {
+       "name": "rich-15.0.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/82/3b/64d4899d73f91ba49a8c18a8ff3f0ea8f1c1d75481760df8c68ef5235bf5/rich-15.0.0-py3-none-any.whl",
+       "size": 310654,
+       "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/rich/15.0.0/json"
+      },
+      {
+       "name": "safetensors-0.5.3-cp38-abi3-win_amd64.whl",
+       "address": "https://files.pythonhosted.org/packages/69/e2/b011c38e5394c4c18fb5500778a55ec43ad6106126e74723ffaee246f56e/safetensors-0.5.3-cp38-abi3-win_amd64.whl",
+       "size": 308878,
+       "sha256": "836cbbc320b47e80acd40e44c8682db0e8ad7123209f69b093def21ec7cafd11",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/safetensors/0.5.3/json"
+      },
+      {
+       "name": "scipy-1.18.1-cp313-cp313-win_amd64.whl",
+       "address": "https://files.pythonhosted.org/packages/93/0e/e0348fbc0dbab65c114cf78957e7dfeb49f8e8b556b4d930cc12ff195e18/scipy-1.18.1-cp313-cp313-win_amd64.whl",
+       "size": 36622841,
+       "sha256": "559ed65f60c1af5a03f3912605a1b5114f522c7c32fb23c3376ae8f03219fe28",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/scipy/1.18.1/json"
+      },
+      {
+       "name": "setuptools-78.1.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/54/21/f43f0a1fa8b06b32812e0975981f4677d28e0f3271601dc88ac5a5b83220/setuptools-78.1.0-py3-none-any.whl",
+       "size": 1256108,
+       "sha256": "3e386e96793c8702ae83d17b853fb93d3e09ef82ec62722e61da5cd22376dcd8",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/setuptools/78.1.0/json"
+      },
+      {
+       "name": "shellingham-1.5.4-py2.py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/e0/f9/0595336914c5619e5f28a1fb793285925a8cd4b432c9da0a987836c7f822/shellingham-1.5.4-py2.py3-none-any.whl",
+       "size": 9755,
+       "sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/shellingham/1.5.4/json"
+      },
+      {
+       "name": "sympy-1.14.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+       "size": 6299353,
+       "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/sympy/1.14.0/json"
+      },
+      {
+       "name": "tokenizers-0.22.2-cp39-abi3-win_amd64.whl",
+       "address": "https://files.pythonhosted.org/packages/65/71/0670843133a43d43070abeb1949abfdef12a86d490bea9cd9e18e37c5ff7/tokenizers-0.22.2-cp39-abi3-win_amd64.whl",
+       "size": 2747786,
+       "sha256": "c9ea31edff2968b44a88f97d784c2f16dc0729b8b143ed004699ebca91f05c48",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/tokenizers/0.22.2/json"
+      },
+      {
+       "name": "tqdm-4.70.1-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl",
+       "size": 80199,
+       "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/tqdm/4.70.1/json"
+      },
+      {
+       "name": "transformers-5.2.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/4e/93/79754b0ca486e556c2b95d4f5afc66aaf4b260694f3d6e1b51da2d036691/transformers-5.2.0-py3-none-any.whl",
+       "size": 10403304,
+       "sha256": "9ecaf243dc45bee11a7d93f8caf03746accc0cb069181bbf4ad8566c53e854b4",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/transformers/5.2.0/json"
+      },
+      {
+       "name": "typer-0.27.3-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/07/ea/2e31b67051e91a133189e9c000c222502ddc6969856416de0d095de4c0b0/typer-0.27.3-py3-none-any.whl",
+       "size": 123312,
+       "sha256": "e50022f28b82a86313e54501317a1db64bf8f8d036ff8cfe5ca7e47675454aff",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/typer/0.27.3/json"
+      },
+      {
+       "name": "typer_slim-0.24.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/a7/24/5480c20380dfd18cf33d14784096dca45a24eae6102e91d49a718d3b6855/typer_slim-0.24.0-py3-none-any.whl",
+       "size": 3394,
+       "sha256": "d5d7ee1ee2834d5020c7c616ed5e0d0f29b9a4b1dd283bdebae198ec09778d0e",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/typer-slim/0.24.0/json"
+      },
+      {
+       "name": "typing_extensions-4.16.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+       "size": 45571,
+       "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/typing-extensions/4.16.0/json"
+      }
+     ]
+    },
+    {
+     "machines": [
+      "windows_cpu"
+     ],
+     "target": "runtime/engine-site",
+     "unpacked_bytes": 619923124,
+     "probe": [
+      "torch/__init__.py",
+      "numpy/__init__.py",
+      "scipy/__init__.py",
+      "PIL/__init__.py",
+      "transformers/__init__.py",
+      "huggingface_hub/__init__.py",
+      "safetensors/__init__.py"
+     ],
+     "files": [
+      {
+       "name": "torch-2.8.0+cpu-cp313-cp313-win_amd64.whl",
+       "address": "https://download-r2.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp313-cp313-win_amd64.whl",
+       "size": 619356958,
+       "sha256": "e1ee1b2346ade3ea90306dfbec7e8ff17bc220d344109d189ae09078333b0856",
+       "unpack": "wheel",
+       "page": "https://download.pytorch.org/whl/cpu/torch/",
+       "note": "Address and SHA-256 from the index page; size from a header-only request. PyPI lists a smaller Windows file for the same version (torch-2.8.0-cp313-cp313-win_amd64.whl, 241330968 bytes); setup.ps1 uses this index, so this one is listed."
+      },
+      {
+       "name": "annotated_doc-0.0.5-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/3e/30/e900b21425a860e195f32e37657aa1f7c7f2b1bfb26f03ca209b90933c06/annotated_doc-0.0.5-py3-none-any.whl",
+       "size": 5302,
+       "sha256": "117bac03a25ede5df5440e855b32d556049ca169ead221505badf432fed4b101",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/annotated-doc/0.0.5/json"
+      },
+      {
+       "name": "anyio-4.16.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl",
+       "size": 134521,
+       "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/anyio/4.16.0/json"
+      },
+      {
+       "name": "certifi-2026.10.23-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/32/d1/a3652fe2c19134d0d15922177821d863cbd7e842d53a21bbe7e8e3a1b5ac/certifi-2026.10.23-py3-none-any.whl",
+       "size": 135082,
+       "sha256": "e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/certifi/2026.10.23/json"
+      },
+      {
+       "name": "click-8.5.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/58/50/6c0d534c5f134586a8e1ba4e330569e32f057e33372ae556463212fb4cd3/click-8.5.0-py3-none-any.whl",
+       "size": 125251,
+       "sha256": "255bc9599cf7748b4b1a446ccc735421bd08a2ae529a8b88597d3de5664ee360",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/click/8.5.0/json"
+      },
+      {
+       "name": "colorama-0.4.6-py2.py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl",
+       "size": 25335,
+       "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/colorama/0.4.6/json"
+      },
+      {
+       "name": "filelock-4.2.4-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/e0/1b/5e74289a1878e666bb4b65fe5805a04cafcac2aa5f519ef1ead67ef91c56/filelock-4.2.4-py3-none-any.whl",
+       "size": 162475,
+       "sha256": "301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/filelock/4.2.4/json"
+      },
+      {
+       "name": "fsspec-2026.9.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+       "size": 221738,
+       "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/fsspec/2026.9.0/json"
+      },
+      {
+       "name": "h11-0.16.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl",
+       "size": 37515,
+       "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/h11/0.16.0/json"
+      },
+      {
+       "name": "hf_xet-1.8.0-cp38-abi3-win_amd64.whl",
+       "address": "https://files.pythonhosted.org/packages/97/4d/2c76a992b370ff77d0b5219275779f8c9a7dabb8ee649deb265dfed84d0f/hf_xet-1.8.0-cp38-abi3-win_amd64.whl",
+       "size": 3911559,
+       "sha256": "92188598dedc1e1f5609bd718d4db8687a6c89915553912571e2f587892eecec",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/hf-xet/1.8.0/json"
+      },
+      {
+       "name": "httpcore-1.0.9-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/7e/f5/f66802a942d491edb555dd61e3a9961140fd64c90bce1eafd741609d334d/httpcore-1.0.9-py3-none-any.whl",
+       "size": 78784,
+       "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/httpcore/1.0.9/json"
+      },
+      {
+       "name": "httpx-0.28.1-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/2a/39/e50c7c3a983047577ee07d2a9e53faf5a69493943ec3f6a384bdc792deb2/httpx-0.28.1-py3-none-any.whl",
+       "size": 73517,
+       "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/httpx/0.28.1/json"
+      },
+      {
+       "name": "huggingface_hub-1.33.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/fc/16/963096d224b80909432dc16561a615fd33d2d13beef3ce4c63fa25e40867/huggingface_hub-1.33.0-py3-none-any.whl",
+       "size": 846435,
+       "sha256": "04e434b06e100eddbce9a6e817d72693a7884b10a79bd67ab48080d5c07eb899",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/huggingface-hub/1.33.0/json"
+      },
+      {
+       "name": "idna-3.20-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl",
+       "size": 69583,
+       "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/idna/3.20/json"
+      },
+      {
+       "name": "jinja2-3.1.6-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+       "size": 134899,
+       "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/jinja2/3.1.6/json"
+      },
+      {
+       "name": "markdown_it_py-4.2.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/b3/81/4da04ced5a082363ecfa159c010d200ecbd959ae410c10c0264a38cac0f5/markdown_it_py-4.2.0-py3-none-any.whl",
+       "size": 91687,
+       "sha256": "9f7ebbcd14fe59494226453aed97c1070d83f8d24b6fc3a3bcf9a38092641c4a",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/markdown-it-py/4.2.0/json"
+      },
+      {
+       "name": "markupsafe-3.0.3-cp313-cp313-win_amd64.whl",
+       "address": "https://files.pythonhosted.org/packages/05/73/c4abe620b841b6b791f2edc248f556900667a5a1cf023a6646967ae98335/markupsafe-3.0.3-cp313-cp313-win_amd64.whl",
+       "size": 15113,
+       "sha256": "9a1abfdc021a164803f4d485104931fb8f8c1efd55bc6b748d2f5774e78b62c5",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/markupsafe/3.0.3/json"
+      },
+      {
+       "name": "mdurl-0.1.2-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl",
+       "size": 9979,
+       "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/mdurl/0.1.2/json"
+      },
+      {
+       "name": "mpmath-1.3.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+       "size": 536198,
+       "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/mpmath/1.3.0/json"
+      },
+      {
+       "name": "networkx-3.7-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl",
+       "size": 2142205,
+       "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/networkx/3.7/json"
+      },
+      {
+       "name": "numpy-2.5.4-cp313-cp313-win_amd64.whl",
+       "address": "https://files.pythonhosted.org/packages/90/8c/140a40398a66b4471211be1affdb6ed24c486d581bd28d07b7f2fcb69540/numpy-2.5.4-cp313-cp313-win_amd64.whl",
+       "size": 12566113,
+       "sha256": "8b4d2fd2d34e5f8c9235ee787de5631a37a28402b15cb80814df973d2be54129",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/numpy/2.5.4/json"
+      },
+      {
+       "name": "packaging-26.3-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/63/34/ba1c580383c9eada3711951fef0795c80b829a078d72188184bcab9dd527/packaging-26.3-py3-none-any.whl",
+       "size": 129956,
+       "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/packaging/26.3/json"
+      },
+      {
+       "name": "pillow-13.0.0-cp313-cp313-win_amd64.whl",
+       "address": "https://files.pythonhosted.org/packages/d7/ed/1b16fb66a37e1b9e41370b93b2c614c7da761a5b2a41dc333f7af4639962/pillow-13.0.0-cp313-cp313-win_amd64.whl",
+       "size": 7284777,
+       "sha256": "9dda0788a9932776a75d8bcc020076edc308ce2508b51f6739a45e3158b3fc42",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/pillow/13.0.0/json"
+      },
+      {
+       "name": "pygments-2.21.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl",
+       "size": 1250147,
+       "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/pygments/2.21.0/json"
+      },
+      {
+       "name": "pyyaml-6.0.3-cp313-cp313-win_amd64.whl",
+       "address": "https://files.pythonhosted.org/packages/97/c9/39d5b874e8b28845e4ec2202b5da735d0199dbe5b8fb85f91398814a9a46/pyyaml-6.0.3-cp313-cp313-win_amd64.whl",
+       "size": 154090,
+       "sha256": "79005a0d97d5ddabfeeea4cf676af11e647e41d81c9a7722a193022accdb6b7c",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/pyyaml/6.0.3/json"
+      },
+      {
+       "name": "regex-2026.9.29-cp313-cp313-win_amd64.whl",
+       "address": "https://files.pythonhosted.org/packages/80/a7/bf93a3a6afa5f7bc16b7afb94ae581b01cae620b8ad56bd8f9572a985959/regex-2026.9.29-cp313-cp313-win_amd64.whl",
+       "size": 280307,
+       "sha256": "61956f074ecd123f55adca68ee3eab46e6a07ad3f8e64e6db95dfacb444f55c4",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/regex/2026.9.29/json"
+      },
+      {
+       "name": "rich-15.0.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/82/3b/64d4899d73f91ba49a8c18a8ff3f0ea8f1c1d75481760df8c68ef5235bf5/rich-15.0.0-py3-none-any.whl",
+       "size": 310654,
+       "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/rich/15.0.0/json"
+      },
+      {
+       "name": "safetensors-0.5.3-cp38-abi3-win_amd64.whl",
+       "address": "https://files.pythonhosted.org/packages/69/e2/b011c38e5394c4c18fb5500778a55ec43ad6106126e74723ffaee246f56e/safetensors-0.5.3-cp38-abi3-win_amd64.whl",
+       "size": 308878,
+       "sha256": "836cbbc320b47e80acd40e44c8682db0e8ad7123209f69b093def21ec7cafd11",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/safetensors/0.5.3/json"
+      },
+      {
+       "name": "scipy-1.18.1-cp313-cp313-win_amd64.whl",
+       "address": "https://files.pythonhosted.org/packages/93/0e/e0348fbc0dbab65c114cf78957e7dfeb49f8e8b556b4d930cc12ff195e18/scipy-1.18.1-cp313-cp313-win_amd64.whl",
+       "size": 36622841,
+       "sha256": "559ed65f60c1af5a03f3912605a1b5114f522c7c32fb23c3376ae8f03219fe28",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/scipy/1.18.1/json"
+      },
+      {
+       "name": "setuptools-78.1.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/54/21/f43f0a1fa8b06b32812e0975981f4677d28e0f3271601dc88ac5a5b83220/setuptools-78.1.0-py3-none-any.whl",
+       "size": 1256108,
+       "sha256": "3e386e96793c8702ae83d17b853fb93d3e09ef82ec62722e61da5cd22376dcd8",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/setuptools/78.1.0/json"
+      },
+      {
+       "name": "shellingham-1.5.4-py2.py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/e0/f9/0595336914c5619e5f28a1fb793285925a8cd4b432c9da0a987836c7f822/shellingham-1.5.4-py2.py3-none-any.whl",
+       "size": 9755,
+       "sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/shellingham/1.5.4/json"
+      },
+      {
+       "name": "sympy-1.14.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+       "size": 6299353,
+       "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/sympy/1.14.0/json"
+      },
+      {
+       "name": "tokenizers-0.22.2-cp39-abi3-win_amd64.whl",
+       "address": "https://files.pythonhosted.org/packages/65/71/0670843133a43d43070abeb1949abfdef12a86d490bea9cd9e18e37c5ff7/tokenizers-0.22.2-cp39-abi3-win_amd64.whl",
+       "size": 2747786,
+       "sha256": "c9ea31edff2968b44a88f97d784c2f16dc0729b8b143ed004699ebca91f05c48",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/tokenizers/0.22.2/json"
+      },
+      {
+       "name": "tqdm-4.70.1-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl",
+       "size": 80199,
+       "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/tqdm/4.70.1/json"
+      },
+      {
+       "name": "transformers-5.2.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/4e/93/79754b0ca486e556c2b95d4f5afc66aaf4b260694f3d6e1b51da2d036691/transformers-5.2.0-py3-none-any.whl",
+       "size": 10403304,
+       "sha256": "9ecaf243dc45bee11a7d93f8caf03746accc0cb069181bbf4ad8566c53e854b4",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/transformers/5.2.0/json"
+      },
+      {
+       "name": "typer-0.27.3-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/07/ea/2e31b67051e91a133189e9c000c222502ddc6969856416de0d095de4c0b0/typer-0.27.3-py3-none-any.whl",
+       "size": 123312,
+       "sha256": "e50022f28b82a86313e54501317a1db64bf8f8d036ff8cfe5ca7e47675454aff",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/typer/0.27.3/json"
+      },
+      {
+       "name": "typer_slim-0.24.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/a7/24/5480c20380dfd18cf33d14784096dca45a24eae6102e91d49a718d3b6855/typer_slim-0.24.0-py3-none-any.whl",
+       "size": 3394,
+       "sha256": "d5d7ee1ee2834d5020c7c616ed5e0d0f29b9a4b1dd283bdebae198ec09778d0e",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/typer-slim/0.24.0/json"
+      },
+      {
+       "name": "typing_extensions-4.16.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+       "size": 45571,
+       "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/typing-extensions/4.16.0/json"
+      }
+     ]
+    },
+    {
+     "machines": [
+      "mac_arm"
+     ],
+     "target": "runtime/engine-site",
+     "unpacked_bytes": 515640852,
+     "probe": [
+      "torch/__init__.py",
+      "numpy/__init__.py",
+      "scipy/__init__.py",
+      "PIL/__init__.py",
+      "transformers/__init__.py",
+      "huggingface_hub/__init__.py",
+      "safetensors/__init__.py"
+     ],
+     "files": [
+      {
+       "name": "torch-2.8.0-cp313-none-macosx_11_0_arm64.whl",
+       "address": "https://files.pythonhosted.org/packages/04/6e/650bb7f28f771af0cb791b02348db8b7f5f64f40f6829ee82aa6ce99aabe/torch-2.8.0-cp313-none-macosx_11_0_arm64.whl",
+       "size": 73632395,
+       "sha256": "7b677e17f5a3e69fdef7eb3b9da72622f8d322692930297e4ccb52fefc6c8211",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/torch/2.8.0/json",
+       "note": "Address, size and SHA-256 from PyPI's listing."
+      },
+      {
+       "name": "annotated_doc-0.0.5-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/3e/30/e900b21425a860e195f32e37657aa1f7c7f2b1bfb26f03ca209b90933c06/annotated_doc-0.0.5-py3-none-any.whl",
+       "size": 5302,
+       "sha256": "117bac03a25ede5df5440e855b32d556049ca169ead221505badf432fed4b101",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/annotated-doc/0.0.5/json"
+      },
+      {
+       "name": "anyio-4.16.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl",
+       "size": 134521,
+       "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/anyio/4.16.0/json"
+      },
+      {
+       "name": "certifi-2026.10.23-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/32/d1/a3652fe2c19134d0d15922177821d863cbd7e842d53a21bbe7e8e3a1b5ac/certifi-2026.10.23-py3-none-any.whl",
+       "size": 135082,
+       "sha256": "e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/certifi/2026.10.23/json"
+      },
+      {
+       "name": "click-8.5.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/58/50/6c0d534c5f134586a8e1ba4e330569e32f057e33372ae556463212fb4cd3/click-8.5.0-py3-none-any.whl",
+       "size": 125251,
+       "sha256": "255bc9599cf7748b4b1a446ccc735421bd08a2ae529a8b88597d3de5664ee360",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/click/8.5.0/json"
+      },
+      {
+       "name": "filelock-4.2.4-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/e0/1b/5e74289a1878e666bb4b65fe5805a04cafcac2aa5f519ef1ead67ef91c56/filelock-4.2.4-py3-none-any.whl",
+       "size": 162475,
+       "sha256": "301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/filelock/4.2.4/json"
+      },
+      {
+       "name": "fsspec-2026.9.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+       "size": 221738,
+       "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/fsspec/2026.9.0/json"
+      },
+      {
+       "name": "h11-0.16.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl",
+       "size": 37515,
+       "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/h11/0.16.0/json"
+      },
+      {
+       "name": "hf_xet-1.8.0-cp38-abi3-macosx_11_0_arm64.whl",
+       "address": "https://files.pythonhosted.org/packages/d4/f2/ef25e2085e92dcaeaa675331e443923aed2006f6fe2d984e15d8b8d40766/hf_xet-1.8.0-cp38-abi3-macosx_11_0_arm64.whl",
+       "size": 3600947,
+       "sha256": "3e8934784425781f0f779b91044df441f3a7af4dab47375d7e3aeaecbb8eecb4",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/hf-xet/1.8.0/json"
+      },
+      {
+       "name": "httpcore-1.0.9-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/7e/f5/f66802a942d491edb555dd61e3a9961140fd64c90bce1eafd741609d334d/httpcore-1.0.9-py3-none-any.whl",
+       "size": 78784,
+       "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/httpcore/1.0.9/json"
+      },
+      {
+       "name": "httpx-0.28.1-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/2a/39/e50c7c3a983047577ee07d2a9e53faf5a69493943ec3f6a384bdc792deb2/httpx-0.28.1-py3-none-any.whl",
+       "size": 73517,
+       "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/httpx/0.28.1/json"
+      },
+      {
+       "name": "huggingface_hub-1.33.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/fc/16/963096d224b80909432dc16561a615fd33d2d13beef3ce4c63fa25e40867/huggingface_hub-1.33.0-py3-none-any.whl",
+       "size": 846435,
+       "sha256": "04e434b06e100eddbce9a6e817d72693a7884b10a79bd67ab48080d5c07eb899",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/huggingface-hub/1.33.0/json"
+      },
+      {
+       "name": "idna-3.20-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl",
+       "size": 69583,
+       "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/idna/3.20/json"
+      },
+      {
+       "name": "jinja2-3.1.6-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+       "size": 134899,
+       "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/jinja2/3.1.6/json"
+      },
+      {
+       "name": "markdown_it_py-4.2.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/b3/81/4da04ced5a082363ecfa159c010d200ecbd959ae410c10c0264a38cac0f5/markdown_it_py-4.2.0-py3-none-any.whl",
+       "size": 91687,
+       "sha256": "9f7ebbcd14fe59494226453aed97c1070d83f8d24b6fc3a3bcf9a38092641c4a",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/markdown-it-py/4.2.0/json"
+      },
+      {
+       "name": "markupsafe-3.0.3-cp313-cp313-macosx_11_0_arm64.whl",
+       "address": "https://files.pythonhosted.org/packages/9c/d9/5f7756922cdd676869eca1c4e3c0cd0df60ed30199ffd775e319089cb3ed/markupsafe-3.0.3-cp313-cp313-macosx_11_0_arm64.whl",
+       "size": 12029,
+       "sha256": "116bb52f642a37c115f517494ea5feb03889e04df47eeff5b130b1808ce7c219",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/markupsafe/3.0.3/json"
+      },
+      {
+       "name": "mdurl-0.1.2-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl",
+       "size": 9979,
+       "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/mdurl/0.1.2/json"
+      },
+      {
+       "name": "mpmath-1.3.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+       "size": 536198,
+       "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/mpmath/1.3.0/json"
+      },
+      {
+       "name": "networkx-3.7-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl",
+       "size": 2142205,
+       "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/networkx/3.7/json"
+      },
+      {
+       "name": "numpy-2.5.4-cp313-cp313-macosx_14_0_arm64.whl",
+       "address": "https://files.pythonhosted.org/packages/e2/84/6a3d75b3ba3dfe84ac0053450753d1e6d250a8bf80f66474cc46d1fb643f/numpy-2.5.4-cp313-cp313-macosx_14_0_arm64.whl",
+       "size": 5445803,
+       "sha256": "6d6a71b9d9a97c03633aa12565ef2825ffa036cc1d99cfd50dacf0f128af4fe2",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/numpy/2.5.4/json"
+      },
+      {
+       "name": "packaging-26.3-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/63/34/ba1c580383c9eada3711951fef0795c80b829a078d72188184bcab9dd527/packaging-26.3-py3-none-any.whl",
+       "size": 129956,
+       "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/packaging/26.3/json"
+      },
+      {
+       "name": "pillow-13.0.0-cp313-cp313-macosx_11_0_arm64.whl",
+       "address": "https://files.pythonhosted.org/packages/98/c8/ccede3dcc4f274b80fb49199eed1ef34ba05566c8b71976b9d1f111da2e3/pillow-13.0.0-cp313-cp313-macosx_11_0_arm64.whl",
+       "size": 4852187,
+       "sha256": "f11a3c1358bb3c68012a7b1f41b223c3db9f7bfde90b481df028cfe1c3363313",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/pillow/13.0.0/json"
+      },
+      {
+       "name": "pygments-2.21.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl",
+       "size": 1250147,
+       "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/pygments/2.21.0/json"
+      },
+      {
+       "name": "pyyaml-6.0.3-cp313-cp313-macosx_11_0_arm64.whl",
+       "address": "https://files.pythonhosted.org/packages/b1/16/95309993f1d3748cd644e02e38b75d50cbc0d9561d21f390a76242ce073f/pyyaml-6.0.3-cp313-cp313-macosx_11_0_arm64.whl",
+       "size": 173252,
+       "sha256": "2283a07e2c21a2aa78d9c4442724ec1eb15f5e42a723b99cb3d822d48f5f7ad1",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/pyyaml/6.0.3/json"
+      },
+      {
+       "name": "regex-2026.9.29-cp313-cp313-macosx_11_0_arm64.whl",
+       "address": "https://files.pythonhosted.org/packages/11/9e/aa0f4cde3bc4688c1d58b0cd8415edd708339bc0bc401a195b0b1e8c8f0c/regex-2026.9.29-cp313-cp313-macosx_11_0_arm64.whl",
+       "size": 293472,
+       "sha256": "c90fcf7804ea0a54b896ce0f2b9565350220b8d4890fd0db461a476a4c687963",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/regex/2026.9.29/json"
+      },
+      {
+       "name": "rich-15.0.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/82/3b/64d4899d73f91ba49a8c18a8ff3f0ea8f1c1d75481760df8c68ef5235bf5/rich-15.0.0-py3-none-any.whl",
+       "size": 310654,
+       "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/rich/15.0.0/json"
+      },
+      {
+       "name": "safetensors-0.5.3-cp38-abi3-macosx_11_0_arm64.whl",
+       "address": "https://files.pythonhosted.org/packages/b8/3b/11f1b4a2f5d2ab7da34ecc062b0bc301f2be024d110a6466726bec8c055c/safetensors-0.5.3-cp38-abi3-macosx_11_0_arm64.whl",
+       "size": 418419,
+       "sha256": "21d01c14ff6c415c485616b8b0bf961c46b3b343ca59110d38d744e577f9cce7",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/safetensors/0.5.3/json"
+      },
+      {
+       "name": "scipy-1.18.1-cp313-cp313-macosx_14_0_arm64.whl",
+       "address": "https://files.pythonhosted.org/packages/9a/d7/21d890274f75ea37a8209d5519e72da3da90302e3b9fb8397a0918386a62/scipy-1.18.1-cp313-cp313-macosx_14_0_arm64.whl",
+       "size": 20456846,
+       "sha256": "ea324d9dd34c38bfb9bec8ca4d1b407db97dbb74029f566b8e322b1b6fe56fe6",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/scipy/1.18.1/json"
+      },
+      {
+       "name": "setuptools-78.1.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/54/21/f43f0a1fa8b06b32812e0975981f4677d28e0f3271601dc88ac5a5b83220/setuptools-78.1.0-py3-none-any.whl",
+       "size": 1256108,
+       "sha256": "3e386e96793c8702ae83d17b853fb93d3e09ef82ec62722e61da5cd22376dcd8",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/setuptools/78.1.0/json"
+      },
+      {
+       "name": "shellingham-1.5.4-py2.py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/e0/f9/0595336914c5619e5f28a1fb793285925a8cd4b432c9da0a987836c7f822/shellingham-1.5.4-py2.py3-none-any.whl",
+       "size": 9755,
+       "sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/shellingham/1.5.4/json"
+      },
+      {
+       "name": "sympy-1.14.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+       "size": 6299353,
+       "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/sympy/1.14.0/json"
+      },
+      {
+       "name": "tokenizers-0.22.2-cp39-abi3-macosx_11_0_arm64.whl",
+       "address": "https://files.pythonhosted.org/packages/2e/47/174dca0502ef88b28f1c9e06b73ce33500eedfac7a7692108aec220464e7/tokenizers-0.22.2-cp39-abi3-macosx_11_0_arm64.whl",
+       "size": 2981472,
+       "sha256": "1e418a55456beedca4621dbab65a318981467a2b188e982a23e117f115ce5001",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/tokenizers/0.22.2/json"
+      },
+      {
+       "name": "tqdm-4.70.1-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl",
+       "size": 80199,
+       "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/tqdm/4.70.1/json"
+      },
+      {
+       "name": "transformers-5.2.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/4e/93/79754b0ca486e556c2b95d4f5afc66aaf4b260694f3d6e1b51da2d036691/transformers-5.2.0-py3-none-any.whl",
+       "size": 10403304,
+       "sha256": "9ecaf243dc45bee11a7d93f8caf03746accc0cb069181bbf4ad8566c53e854b4",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/transformers/5.2.0/json"
+      },
+      {
+       "name": "typer-0.27.3-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/07/ea/2e31b67051e91a133189e9c000c222502ddc6969856416de0d095de4c0b0/typer-0.27.3-py3-none-any.whl",
+       "size": 123312,
+       "sha256": "e50022f28b82a86313e54501317a1db64bf8f8d036ff8cfe5ca7e47675454aff",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/typer/0.27.3/json"
+      },
+      {
+       "name": "typer_slim-0.24.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/a7/24/5480c20380dfd18cf33d14784096dca45a24eae6102e91d49a718d3b6855/typer_slim-0.24.0-py3-none-any.whl",
+       "size": 3394,
+       "sha256": "d5d7ee1ee2834d5020c7c616ed5e0d0f29b9a4b1dd283bdebae198ec09778d0e",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/typer-slim/0.24.0/json"
+      },
+      {
+       "name": "typing_extensions-4.16.0-py3-none-any.whl",
+       "address": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+       "size": 45571,
+       "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/typing-extensions/4.16.0/json"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "model_whisper",
+   "label": "Speech to text (whisper-small.en)",
+   "version": "e8727524f962",
+   "source": "Hugging Face (openai/whisper-small.en)",
+   "needed_for": "captions and cuts",
+   "page": "https://huggingface.co/api/models/openai/whisper-small.en/tree/main",
+   "read_on": "2026-12-19",
+   "tested": false,
+   "license": "apache-2.0",
+   "note": "Pinned to commit e8727524f962ee844a7319d92be39ac1bd25655a, the newest on the page that day. Files: the ones setup.ps1 names (*.json, *.txt plus model.safetensors). Sizes from the listing; SHA-256 of the large file from the listing. Laid out as the Hugging Face cache expects (snapshots/<commit>/ and refs/main); that a model loads from this layout with HF_HUB_OFFLINE=1 is not verified.",
+   "builds": [
+    {
+     "machines": [
+      "windows_nvidia",
+      "windows_cpu",
+      "mac_arm"
+     ],
+     "target": "models/hf-cache/hub/models--openai--whisper-small.en",
+     "probe": [
+      "snapshots/e8727524f962ee844a7319d92be39ac1bd25655a/model.safetensors",
+      "snapshots/e8727524f962ee844a7319d92be39ac1bd25655a/config.json",
+      "refs/main"
+     ],
+     "write": [
+      {
+       "to": "refs/main",
+       "text": "e8727524f962ee844a7319d92be39ac1bd25655a"
+      }
+     ],
+     "files": [
+      {
+       "name": "added_tokens.json",
+       "address": "https://huggingface.co/openai/whisper-small.en/resolve/e8727524f962ee844a7319d92be39ac1bd25655a/added_tokens.json",
+       "size": 34604,
+       "sha256": null,
+       "unpack": "file",
+       "to": "snapshots/e8727524f962ee844a7319d92be39ac1bd25655a/added_tokens.json",
+       "git_sha1": "0b661e7eeafa60f4366f802cc18d99a08574861c",
+       "note": "SHA-256 not verified: the listing gives only the git blob id for a small text file, which is what is checked."
+      },
+      {
+       "name": "config.json",
+       "address": "https://huggingface.co/openai/whisper-small.en/resolve/e8727524f962ee844a7319d92be39ac1bd25655a/config.json",
+       "size": 1943,
+       "sha256": null,
+       "unpack": "file",
+       "to": "snapshots/e8727524f962ee844a7319d92be39ac1bd25655a/config.json",
+       "git_sha1": "441d82a4be08ee59609c374a4d5082641677466e",
+       "note": "SHA-256 not verified: the listing gives only the git blob id for a small text file, which is what is checked."
+      },
+      {
+       "name": "generation_config.json",
+       "address": "https://huggingface.co/openai/whisper-small.en/resolve/e8727524f962ee844a7319d92be39ac1bd25655a/generation_config.json",
+       "size": 1931,
+       "sha256": null,
+       "unpack": "file",
+       "to": "snapshots/e8727524f962ee844a7319d92be39ac1bd25655a/generation_config.json",
+       "git_sha1": "6b3e70541b0f1565a9d01901d0112abc19c88265",
+       "note": "SHA-256 not verified: the listing gives only the git blob id for a small text file, which is what is checked."
+      },
+      {
+       "name": "merges.txt",
+       "address": "https://huggingface.co/openai/whisper-small.en/resolve/e8727524f962ee844a7319d92be39ac1bd25655a/merges.txt",
+       "size": 456318,
+       "sha256": null,
+       "unpack": "file",
+       "to": "snapshots/e8727524f962ee844a7319d92be39ac1bd25655a/merges.txt",
+       "git_sha1": "226b0752cac7789c48f0cb3ec53eda48b7be36cc",
+       "note": "SHA-256 not verified: the listing gives only the git blob id for a small text file, which is what is checked."
+      },
+      {
+       "name": "model.safetensors",
+       "address": "https://huggingface.co/openai/whisper-small.en/resolve/e8727524f962ee844a7319d92be39ac1bd25655a/model.safetensors",
+       "size": 966992008,
+       "sha256": "6014ac49b506df900f66f4aca6b0801eed7245594ace97bcaf73e0ae5b863066",
+       "unpack": "file",
+       "to": "snapshots/e8727524f962ee844a7319d92be39ac1bd25655a/model.safetensors"
+      },
+      {
+       "name": "normalizer.json",
+       "address": "https://huggingface.co/openai/whisper-small.en/resolve/e8727524f962ee844a7319d92be39ac1bd25655a/normalizer.json",
+       "size": 52666,
+       "sha256": null,
+       "unpack": "file",
+       "to": "snapshots/e8727524f962ee844a7319d92be39ac1bd25655a/normalizer.json",
+       "git_sha1": "dd6ae819ad738ac1a546e9f9282ef325c33b9ea0",
+       "note": "SHA-256 not verified: the listing gives only the git blob id for a small text file, which is what is checked."
+      },
+      {
+       "name": "preprocessor_config.json",
+       "address": "https://huggingface.co/openai/whisper-small.en/resolve/e8727524f962ee844a7319d92be39ac1bd25655a/preprocessor_config.json",
+       "size": 184990,
+       "sha256": null,
+       "unpack": "file",
+       "to": "snapshots/e8727524f962ee844a7319d92be39ac1bd25655a/preprocessor_config.json",
+       "git_sha1": "c2048dfa9fd94a052e62e908d2c4dfb18534b4d2",
+       "note": "SHA-256 not verified: the listing gives only the git blob id for a small text file, which is what is checked."
+      },
+      {
+       "name": "special_tokens_map.json",
+       "address": "https://huggingface.co/openai/whisper-small.en/resolve/e8727524f962ee844a7319d92be39ac1bd25655a/special_tokens_map.json",
+       "size": 1830,
+       "sha256": null,
+       "unpack": "file",
+       "to": "snapshots/e8727524f962ee844a7319d92be39ac1bd25655a/special_tokens_map.json",
+       "git_sha1": "7e6b5b4f006274b7085b597005a9ad73c639eb80",
+       "note": "SHA-256 not verified: the listing gives only the git blob id for a small text file, which is what is checked."
+      },
+      {
+       "name": "tokenizer.json",
+       "address": "https://huggingface.co/openai/whisper-small.en/resolve/e8727524f962ee844a7319d92be39ac1bd25655a/tokenizer.json",
+       "size": 2405679,
+       "sha256": null,
+       "unpack": "file",
+       "to": "snapshots/e8727524f962ee844a7319d92be39ac1bd25655a/tokenizer.json",
+       "git_sha1": "b5bd266de2f9b9a68efe13fb48ac6830ca71c0bb",
+       "note": "SHA-256 not verified: the listing gives only the git blob id for a small text file, which is what is checked."
+      },
+      {
+       "name": "tokenizer_config.json",
+       "address": "https://huggingface.co/openai/whisper-small.en/resolve/e8727524f962ee844a7319d92be39ac1bd25655a/tokenizer_config.json",
+       "size": 805,
+       "sha256": null,
+       "unpack": "file",
+       "to": "snapshots/e8727524f962ee844a7319d92be39ac1bd25655a/tokenizer_config.json",
+       "git_sha1": "6b53d4f2b480c9267ffc419c7628159d25f3072a",
+       "note": "SHA-256 not verified: the listing gives only the git blob id for a small text file, which is what is checked."
+      },
+      {
+       "name": "vocab.json",
+       "address": "https://huggingface.co/openai/whisper-small.en/resolve/e8727524f962ee844a7319d92be39ac1bd25655a/vocab.json",
+       "size": 798156,
+       "sha256": null,
+       "unpack": "file",
+       "to": "snapshots/e8727524f962ee844a7319d92be39ac1bd25655a/vocab.json",
+       "git_sha1": "84ef7fb594b5c0979e48bdeddb60a0adef33df0b",
+       "note": "SHA-256 not verified: the listing gives only the git blob id for a small text file, which is what is checked."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "model_wav2vec2",
+   "label": "A second hearing of the words (wav2vec2-large-960h-lv60-self)",
+   "version": "54074b1c16f4",
+   "source": "Hugging Face (facebook/wav2vec2-large-960h-lv60-self)",
+   "needed_for": "exact word times",
+   "page": "https://huggingface.co/api/models/facebook/wav2vec2-large-960h-lv60-self/tree/main",
+   "read_on": "2026-12-19",
+   "tested": false,
+   "license": "apache-2.0",
+   "note": "Pinned to commit 54074b1c16f4de6a5ad59affb4caa8f2ea03a119, the newest on the page that day. Files: the ones setup.ps1 names (*.json, *.txt plus pytorch_model.bin). Sizes from the listing; SHA-256 of the large file from the listing. Laid out as the Hugging Face cache expects (snapshots/<commit>/ and refs/main); that a model loads from this layout with HF_HUB_OFFLINE=1 is not verified.",
+   "builds": [
+    {
+     "machines": [
+      "windows_nvidia",
+      "windows_cpu",
+      "mac_arm"
+     ],
+     "target": "models/hf-cache/hub/models--facebook--wav2vec2-large-960h-lv60-self",
+     "probe": [
+      "snapshots/54074b1c16f4de6a5ad59affb4caa8f2ea03a119/pytorch_model.bin",
+      "snapshots/54074b1c16f4de6a5ad59affb4caa8f2ea03a119/config.json",
+      "refs/main"
+     ],
+     "write": [
+      {
+       "to": "refs/main",
+       "text": "54074b1c16f4de6a5ad59affb4caa8f2ea03a119"
+      }
+     ],
+     "files": [
+      {
+       "name": "config.json",
+       "address": "https://huggingface.co/facebook/wav2vec2-large-960h-lv60-self/resolve/54074b1c16f4de6a5ad59affb4caa8f2ea03a119/config.json",
+       "size": 1606,
+       "sha256": null,
+       "unpack": "file",
+       "to": "snapshots/54074b1c16f4de6a5ad59affb4caa8f2ea03a119/config.json",
+       "git_sha1": "674493ec11ad5d90eaf72d07f69a4bb60203f46b",
+       "note": "SHA-256 not verified: the listing gives only the git blob id for a small text file, which is what is checked."
+      },
+      {
+       "name": "feature_extractor_config.json",
+       "address": "https://huggingface.co/facebook/wav2vec2-large-960h-lv60-self/resolve/54074b1c16f4de6a5ad59affb4caa8f2ea03a119/feature_extractor_config.json",
+       "size": 157,
+       "sha256": null,
+       "unpack": "file",
+       "to": "snapshots/54074b1c16f4de6a5ad59affb4caa8f2ea03a119/feature_extractor_config.json",
+       "git_sha1": "890a6d2ac4a776ea37e92068f1130ddbce94dd02",
+       "note": "SHA-256 not verified: the listing gives only the git blob id for a small text file, which is what is checked."
+      },
+      {
+       "name": "preprocessor_config.json",
+       "address": "https://huggingface.co/facebook/wav2vec2-large-960h-lv60-self/resolve/54074b1c16f4de6a5ad59affb4caa8f2ea03a119/preprocessor_config.json",
+       "size": 158,
+       "sha256": null,
+       "unpack": "file",
+       "to": "snapshots/54074b1c16f4de6a5ad59affb4caa8f2ea03a119/preprocessor_config.json",
+       "git_sha1": "0886a48276922a77013d8aa4681192138ae90d90",
+       "note": "SHA-256 not verified: the listing gives only the git blob id for a small text file, which is what is checked."
+      },
+      {
+       "name": "pytorch_model.bin",
+       "address": "https://huggingface.co/facebook/wav2vec2-large-960h-lv60-self/resolve/54074b1c16f4de6a5ad59affb4caa8f2ea03a119/pytorch_model.bin",
+       "size": 1262055246,
+       "sha256": "00b604cf4d28e86559e8adaeb3a186daa89dc37f5ab216771a0a15a26db0de9f",
+       "unpack": "file",
+       "to": "snapshots/54074b1c16f4de6a5ad59affb4caa8f2ea03a119/pytorch_model.bin"
+      },
+      {
+       "name": "special_tokens_map.json",
+       "address": "https://huggingface.co/facebook/wav2vec2-large-960h-lv60-self/resolve/54074b1c16f4de6a5ad59affb4caa8f2ea03a119/special_tokens_map.json",
+       "size": 85,
+       "sha256": null,
+       "unpack": "file",
+       "to": "snapshots/54074b1c16f4de6a5ad59affb4caa8f2ea03a119/special_tokens_map.json",
+       "git_sha1": "25bc39604f72700b3b8e10bd69bb2f227157edd1",
+       "note": "SHA-256 not verified: the listing gives only the git blob id for a small text file, which is what is checked."
+      },
+      {
+       "name": "tokenizer_config.json",
+       "address": "https://huggingface.co/facebook/wav2vec2-large-960h-lv60-self/resolve/54074b1c16f4de6a5ad59affb4caa8f2ea03a119/tokenizer_config.json",
+       "size": 162,
+       "sha256": null,
+       "unpack": "file",
+       "to": "snapshots/54074b1c16f4de6a5ad59affb4caa8f2ea03a119/tokenizer_config.json",
+       "git_sha1": "97d4216be71590fae568725f363d52f00eb7c944",
+       "note": "SHA-256 not verified: the listing gives only the git blob id for a small text file, which is what is checked."
+      },
+      {
+       "name": "vocab.json",
+       "address": "https://huggingface.co/facebook/wav2vec2-large-960h-lv60-self/resolve/54074b1c16f4de6a5ad59affb4caa8f2ea03a119/vocab.json",
+       "size": 291,
+       "sha256": null,
+       "unpack": "file",
+       "to": "snapshots/54074b1c16f4de6a5ad59affb4caa8f2ea03a119/vocab.json",
+       "git_sha1": "88181b954aa14df68be9b444b3c36585f3078c0a",
+       "note": "SHA-256 not verified: the listing gives only the git blob id for a small text file, which is what is checked."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "model_depth",
+   "label": "How far away things are (depth)",
+   "version": "5426e4f0f365",
+   "source": "Hugging Face (depth-anything/Depth-Anything-V2-Small-hf)",
+   "needed_for": "looks with a soft background",
+   "page": "https://huggingface.co/api/models/depth-anything/Depth-Anything-V2-Small-hf/tree/main",
+   "read_on": "2026-12-19",
+   "tested": false,
+   "license": "apache-2.0",
+   "note": "Pinned to commit 5426e4f0f36572d16453bbda7a8389317b1bef99, the newest on the page that day. Files: the ones setup.ps1 names (*.json, *.txt plus model.safetensors). Sizes from the listing; SHA-256 of the large file from the listing. Laid out as the Hugging Face cache expects (snapshots/<commit>/ and refs/main); that a model loads from this layout with HF_HUB_OFFLINE=1 is not verified.",
+   "builds": [
+    {
+     "machines": [
+      "windows_nvidia",
+      "windows_cpu",
+      "mac_arm"
+     ],
+     "target": "models/hf-cache/hub/models--depth-anything--Depth-Anything-V2-Small-hf",
+     "probe": [
+      "snapshots/5426e4f0f36572d16453bbda7a8389317b1bef99/model.safetensors",
+      "snapshots/5426e4f0f36572d16453bbda7a8389317b1bef99/config.json",
+      "refs/main"
+     ],
+     "write": [
+      {
+       "to": "refs/main",
+       "text": "5426e4f0f36572d16453bbda7a8389317b1bef99"
+      }
+     ],
+     "files": [
+      {
+       "name": "config.json",
+       "address": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf/resolve/5426e4f0f36572d16453bbda7a8389317b1bef99/config.json",
+       "size": 950,
+       "sha256": null,
+       "unpack": "file",
+       "to": "snapshots/5426e4f0f36572d16453bbda7a8389317b1bef99/config.json",
+       "git_sha1": "9207d3a304e86517dab21638c559d8b3195d41b6",
+       "note": "SHA-256 not verified: the listing gives only the git blob id for a small text file, which is what is checked."
+      },
+      {
+       "name": "model.safetensors",
+       "address": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf/resolve/5426e4f0f36572d16453bbda7a8389317b1bef99/model.safetensors",
+       "size": 99173660,
+       "sha256": "3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70",
+       "unpack": "file",
+       "to": "snapshots/5426e4f0f36572d16453bbda7a8389317b1bef99/model.safetensors"
+      },
+      {
+       "name": "preprocessor_config.json",
+       "address": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf/resolve/5426e4f0f36572d16453bbda7a8389317b1bef99/preprocessor_config.json",
+       "size": 775,
+       "sha256": null,
+       "unpack": "file",
+       "to": "snapshots/5426e4f0f36572d16453bbda7a8389317b1bef99/preprocessor_config.json",
+       "git_sha1": "a7822a90a0e91a14d50d1996953bac8f389a4377",
+       "note": "SHA-256 not verified: the listing gives only the git blob id for a small text file, which is what is checked."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "blender",
+   "label": "Blender 5.2 LTS",
+   "version": "5.2.3",
+   "source": "blender.org",
+   "needed_for": "grading and writing the video",
+   "page": "https://download.blender.org/release/Blender5.2/ (sizes) and https://download.blender.org/release/Blender5.2/blender-5.2.3.sha256 (SHA-256)",
+   "read_on": "2026-12-19",
+   "tested": false,
+   "note": "5.2.3 is the version the engines were built against. 5.2.5 (24 Nov 2026) is the newest 5.2 on the page; moving to it is a choice to test first (RISKS.md risk 5). The page offers no Intel Mac build of 5.2. The Windows unpacked_bytes was read by packaging/packs/measure.py, and the Windows zip unpacks, on 2026-12-24. NOT VERIFIED: the Mac's unpacked_bytes; opening the Mac disk image, which has never been run.",
+   "builds": [
+    {
+     "machines": [
+      "windows_nvidia",
+      "windows_cpu"
+     ],
+     "target": "runtime/blender/5.2",
+     "unpacked_bytes": 945021611,
+     "probe": [
+      "blender.exe",
+      "5.2/python/bin/vcruntime140.dll",
+      "5.2/python/bin/vcruntime140_1.dll",
+      "5.2/python/bin/msvcp140.dll"
+     ],
+     "copy": [
+      {
+       "from": "blender.crt",
+       "match": [
+        "vcruntime140*.dll",
+        "msvcp140*.dll"
+       ],
+       "to": "5.2/python/bin"
+      }
+     ],
+     "files": [
+      {
+       "name": "blender-5.2.3-windows-x64.zip",
+       "address": "https://download.blender.org/release/Blender5.2/blender-5.2.3-windows-x64.zip",
+       "size": 405839452,
+       "sha256": "723f08a4401502561eb763cdeacf8745b31e5f3f154d287d3830d97cf75dc2fb",
+       "unpack": "zip",
+       "strip": 1,
+       "page": "https://download.blender.org/release/Blender5.2/"
+      }
+     ]
+    },
+    {
+     "machines": [
+      "mac_arm"
+     ],
+     "target": "runtime/blender/5.2",
+     "unpacked_bytes": null,
+     "probe": [
+      "Blender.app/Contents/MacOS/Blender"
+     ],
+     "files": [
+      {
+       "name": "blender-5.2.3-macos-arm64.dmg",
+       "address": "https://download.blender.org/release/Blender5.2/blender-5.2.3-macos-arm64.dmg",
+       "size": 346295881,
+       "sha256": "acc05374485a272342d4b323c15ac01953e7f697da2f1bad8af9c3bf087267a4",
+       "unpack": "dmg",
+       "to": "Blender.app",
+       "page": "https://download.blender.org/release/Blender5.2/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ffmpeg",
+   "label": "FFmpeg",
+   "version": "9.1",
+   "source": "gyan.dev (on GitHub)",
+   "needed_for": "recording, picture styles and captions inside the video",
+   "page": "https://www.gyan.dev/ffmpeg/builds/",
+   "read_on": "2026-12-24",
+   "tested": false,
+   "license": "GPL-3.0 (the README.txt and LICENSE in the archive, read 2026-12-24)",
+   "note": "ffmpeg.org links this maker for Windows. The address is the maker's own mirror for 9.1, because the maker's site keeps only the newest two releases. The archive was fetched on 2026-12-24: its SHA-256 is the one gyan.dev publishes. Its programs are not signed. There is no Mac build here: ffmpeg.org links only an Intel one.",
+   "builds": [
+    {
+     "machines": [
+      "windows_nvidia",
+      "windows_cpu"
+     ],
+     "target": "runtime/ffmpeg",
+     "unpacked_bytes": 345175907,
+     "probe": [
+      "bin/ffmpeg.exe",
+      "bin/ffprobe.exe"
+     ],
+     "files": [
+      {
+       "name": "ffmpeg-9.1-essentials_build.zip",
+       "address": "https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.zip",
+       "size": 119467219,
+       "sha256": "b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd",
+       "unpack": "zip",
+       "strip": 1,
+       "page": "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip.sha256"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "voice_tools",
+   "label": "Voice cleaner (ONNX Runtime)",
+   "version": "1.32.0",
+   "source": "pypi.org",
+   "needed_for": "taking room noise and echo out of a voice",
+   "page": "https://pypi.org/pypi/onnxruntime/1.32.0/json",
+   "read_on": "2026-12-25",
+   "tested": false,
+   "license": "MIT (read in the package, 2026-12-25)",
+   "note": "Optional, with voice_models: a video is made without them, with the older noise step. The Windows file was fetched on 2026-12-25 and has the SHA-256 PyPI gives. Its Windows libraries carry a Microsoft signature. Its other needs (protobuf, flatbuffers) are not used by voice_denoise.py. NOT VERIFIED: that Smart App Control lets it load.",
+   "builds": [
+    {
+     "machines": [
+      "windows_nvidia",
+      "windows_cpu"
+     ],
+     "target": "runtime/voice/onnx",
+     "unpacked_bytes": 50534003,
+     "probe": [
+      "onnxruntime/__init__.py"
+     ],
+     "files": [
+      {
+       "name": "onnxruntime-1.32.0-cp313-cp313-win_amd64.whl",
+       "address": "https://files.pythonhosted.org/packages/6f/ee/a776ccc71ba54de3739c20c7c815d9695c55db1d08e2b3c621452676c23f/onnxruntime-1.32.0-cp313-cp313-win_amd64.whl",
+       "size": 16697937,
+       "sha256": "c7f9aa98036ba2a47aa041a4a8c6d0a1f7bfe1bde44c131dcd15ce334f2f148d",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/onnxruntime/1.32.0/json"
+      }
+     ]
+    },
+    {
+     "machines": [
+      "mac_arm"
+     ],
+     "target": "runtime/voice/onnx",
+     "probe": [
+      "onnxruntime/__init__.py"
+     ],
+     "files": [
+      {
+       "name": "onnxruntime-1.32.0-cp313-cp313-macosx_14_0_arm64.whl",
+       "address": "https://files.pythonhosted.org/packages/f1/0c/97eb4ac42266545d7630e8231f8cc969f5c3f144d2ee6cb568ef45f81360/onnxruntime-1.32.0-cp313-cp313-macosx_14_0_arm64.whl",
+       "size": 22518865,
+       "sha256": "27bf5dad46355a8a435c9c4e1556464d99ca834ea44e0f452909712068b8821b",
+       "unpack": "wheel",
+       "page": "https://pypi.org/pypi/onnxruntime/1.32.0/json"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "voice_models",
+   "label": "Voice cleaner (noise and echo)",
+   "version": "dd6818d00f50-b4c2d14da9f2",
+   "source": "Hugging Face (Ceva-IP/DPDFNet, audiojs/dereverb-room)",
+   "needed_for": "taking room noise and echo out of a voice",
+   "page": "https://huggingface.co/Ceva-IP/DPDFNet , https://huggingface.co/audiojs/dereverb-room",
+   "read_on": "2026-12-25",
+   "tested": false,
+   "license": "DPDFNet Apache-2.0, dereverb_room GPL-3.0 (their pages, read 2026-12-25)",
+   "note": "Optional, see voice_tools. Pinned to the commits in the version. Both files were fetched on 2026-12-25 and their SHA-256 worked out from them; the echo network's page gives the same one.",
+   "builds": [
+    {
+     "machines": [
+      "windows_nvidia",
+      "windows_cpu",
+      "mac_arm"
+     ],
+     "target": "runtime/voice/models",
+     "probe": [
+      "dpdfnet2_48khz_hr.onnx",
+      "dereverb-room.fp16.onnx"
+     ],
+     "files": [
+      {
+       "name": "dpdfnet2_48khz_hr.onnx",
+       "address": "https://huggingface.co/Ceva-IP/DPDFNet/resolve/dd6818d00f50c836fed43a6243ebe49116de5964/onnx/dpdfnet2_48khz_hr.onnx",
+       "size": 10493337,
+       "sha256": "7f0575a5cec0ba4ffd8f8bd657e06d007e4ccdd955d76faab922b9d3291dc14b",
+       "unpack": "file",
+       "to": "dpdfnet2_48khz_hr.onnx",
+       "page": "https://huggingface.co/Ceva-IP/DPDFNet"
+      },
+      {
+       "name": "dereverb-room.fp16.onnx",
+       "address": "https://huggingface.co/audiojs/dereverb-room/resolve/b4c2d14da9f2199099656195b06fd8253fd16e1d/dereverb-room.fp16.onnx",
+       "size": 60241089,
+       "sha256": "99797e086a71d1cb57d50f3b5be93dcb7c89c49d1537c60487a488a24aaee9ee",
+       "unpack": "file",
+       "to": "dereverb-room.fp16.onnx",
+       "page": "https://huggingface.co/audiojs/dereverb-room"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "model_moonshine",
+   "label": "Following your voice (moonshine-streaming-tiny)",
+   "version": "f8e9dfd8c562",
+   "source": "Hugging Face (moonshine-ai/moonshine-streaming-tiny)",
+   "needed_for": "following your voice faster on a computer without a graphics card",
+   "page": "https://huggingface.co/api/models/moonshine-ai/moonshine-streaming-tiny/tree/f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a",
+   "read_on": "2026-12-25",
+   "tested": false,
+   "license": "MIT (its model page at this commit, read 2026-12-25)",
+   "note": "Optional: without it the script strip follows the voice with whisper-small.en. Pinned to commit f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a. All files were fetched on 2026-12-25 and their SHA-256 worked out from them; the listing gives the same one for the large file. Laid out as the Hugging Face cache expects (snapshots/<commit>/ and refs/main); it loads from this layout with HF_HUB_OFFLINE=1 (transformers 5.2.0 on Linux, 2026-12-25).",
+   "builds": [
+    {
+     "machines": [
+      "windows_nvidia",
+      "windows_cpu",
+      "mac_arm"
+     ],
+     "target": "models/hf-cache/hub/models--moonshine-ai--moonshine-streaming-tiny",
+     "probe": [
+      "snapshots/f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a/model.safetensors",
+      "snapshots/f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a/config.json",
+      "refs/main"
+     ],
+     "write": [
+      {
+       "to": "refs/main",
+       "text": "f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a"
+      }
+     ],
+     "files": [
+      {
+       "name": "config.json",
+       "address": "https://huggingface.co/moonshine-ai/moonshine-streaming-tiny/resolve/f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a/config.json",
+       "size": 1421,
+       "sha256": "166861753adaf928ae99b3709bfb1da47cb76319be58f37c6f9b7a539ce371f0",
+       "unpack": "file",
+       "to": "snapshots/f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a/config.json"
+      },
+      {
+       "name": "generation_config.json",
+       "address": "https://huggingface.co/moonshine-ai/moonshine-streaming-tiny/resolve/f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a/generation_config.json",
+       "size": 167,
+       "sha256": "ff376268d9f8176da72ae0a3ca993778eb972a2f13a4ba0a914dbc3d6c832abe",
+       "unpack": "file",
+       "to": "snapshots/f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a/generation_config.json"
+      },
+      {
+       "name": "model.safetensors",
+       "address": "https://huggingface.co/moonshine-ai/moonshine-streaming-tiny/resolve/f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a/model.safetensors",
+       "size": 176237308,
+       "sha256": "0ab3443dabd95a4afb35f0a26155428c03b7c3c450fa6923ffdac4510ba3d040",
+       "unpack": "file",
+       "to": "snapshots/f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a/model.safetensors"
+      },
+      {
+       "name": "preprocessor_config.json",
+       "address": "https://huggingface.co/moonshine-ai/moonshine-streaming-tiny/resolve/f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a/preprocessor_config.json",
+       "size": 195,
+       "sha256": "859e62520a4e44be5bf9559205898ec7adfd2952bdc4f4e62ea724ac6ba460eb",
+       "unpack": "file",
+       "to": "snapshots/f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a/preprocessor_config.json"
+      },
+      {
+       "name": "processor_config.json",
+       "address": "https://huggingface.co/moonshine-ai/moonshine-streaming-tiny/resolve/f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a/processor_config.json",
+       "size": 159,
+       "sha256": "a2325cec2c0f66ba9eadf11b0bc77930b25fa1af57e7c9e4fbbcf0cd3e620bf8",
+       "unpack": "file",
+       "to": "snapshots/f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a/processor_config.json"
+      },
+      {
+       "name": "special_tokens_map.json",
+       "address": "https://huggingface.co/moonshine-ai/moonshine-streaming-tiny/resolve/f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a/special_tokens_map.json",
+       "size": 96,
+       "sha256": "7755e8a96f77dea5458262fb120decdd6a654be977f3540bc781a0a3443f5974",
+       "unpack": "file",
+       "to": "snapshots/f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a/special_tokens_map.json"
+      },
+      {
+       "name": "tokenizer.json",
+       "address": "https://huggingface.co/moonshine-ai/moonshine-streaming-tiny/resolve/f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a/tokenizer.json",
+       "size": 1676069,
+       "sha256": "28bbc54a47dfa33673affa26010f23ac452685b18c76e81451d9b3ea25a54d54",
+       "unpack": "file",
+       "to": "snapshots/f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a/tokenizer.json"
+      },
+      {
+       "name": "tokenizer_config.json",
+       "address": "https://huggingface.co/moonshine-ai/moonshine-streaming-tiny/resolve/f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a/tokenizer_config.json",
+       "size": 172,
+       "sha256": "93bb19c92de5c3d03e4a424ba033b2a81a32bdca6dc6f6dba176934dd8a9c6be",
+       "unpack": "file",
+       "to": "snapshots/f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a/tokenizer_config.json"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "matte_model",
+   "label": "Background blur (finding the person)",
+   "version": "v1.0.0",
+   "source": "github.com/PeterL1n/RobustVideoMatting",
+   "needed_for": "a soft background behind the person",
+   "page": "https://github.com/PeterL1n/RobustVideoMatting/releases/tag/v1.0.0",
+   "read_on": "2026-12-25",
+   "tested": false,
+   "license": "GPL-3.0 (LICENSE at tag v1.0.0, read 2026-12-25)",
+   "note": "Optional: without it a picture style has no blur. It runs on ONNX Runtime, which comes with voice_tools. The file was fetched on 2026-12-25 and its SHA-256 worked out from it.",
+   "builds": [
+    {
+     "machines": [
+      "windows_nvidia",
+      "windows_cpu",
+      "mac_arm"
+     ],
+     "target": "runtime/matte",
+     "probe": [
+      "rvm_mobilenetv3_fp32.onnx"
+     ],
+     "files": [
+      {
+       "name": "rvm_mobilenetv3_fp32.onnx",
+       "address": "https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx",
+       "size": 14975696,
+       "sha256": "88d4531297118f595bf2fd60f6f566aec2e559393802d1f436c380f0cbbd2828",
+       "unpack": "file",
+       "to": "rvm_mobilenetv3_fp32.onnx",
+       "page": "https://github.com/PeterL1n/RobustVideoMatting/releases/tag/v1.0.0"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

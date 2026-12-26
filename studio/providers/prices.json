@@ -1,0 +1,47 @@
+{
+  "about": "Dollars for one million tokens, in and out. Every number here was read on the provider's own pricing page, at the address and on the date beside it. A model that is not listed has no price here, and the app then says: price not known. Nothing in this file is written from memory. Check every number again on its page before a release.",
+  "how_read": "Read on Dec 19, 2026 through a page reader that fetches the public page and quotes it. The Anthropic table was returned whole. The OpenAI and Google rows were quoted row by row and asked for twice. Nobody has yet compared them with the page in a browser.",
+  "providers": {
+    "anthropic": {
+      "name": "Anthropic's price list",
+      "page": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "read_on": "2026-12-19",
+      "more_tokens": {
+        "times": 1.3,
+        "why": "The page says the tokenizer of Claude 4.7 and later models makes about 30 percent more tokens for the same text. The app counts 4 characters to a token, so the money is raised by this much.",
+        "page": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "read_on": "2026-12-19"
+      },
+      "models": {
+        "claude-fable-5-2": {"in": 8.0, "out": 40.0, "page": "https://platform.claude.com/docs/en/about-claude/pricing", "read_on": "2026-12-19"},
+        "claude-opus-5-5": {"in": 4.0, "out": 20.0, "page": "https://platform.claude.com/docs/en/about-claude/pricing", "read_on": "2026-12-19"},
+        "claude-sonnet-5-5": {"in": 2.0, "out": 10.0, "page": "https://platform.claude.com/docs/en/about-claude/pricing", "read_on": "2026-12-19"},
+        "claude-haiku-5-5": {"in": 0.10, "out": 0.50, "over": {"tokens": 100000, "in": 0.50, "out": 2.50},
+                             "page": "https://platform.claude.com/docs/en/about-claude/pricing", "read_on": "2026-12-19"}
+      }
+    },
+    "openai_compat": {
+      "name": "OpenAI's price list",
+      "page": "https://developers.openai.com/api/docs/pricing",
+      "read_on": "2026-12-19",
+      "only_for_host": "api.openai.com",
+      "models": {
+        "gpt-6.2-sol": {"in": 2.0, "out": 10.0, "over": {"tokens": 272000, "in": 4.0, "out": 15.0},
+                        "page": "https://developers.openai.com/api/docs/pricing", "read_on": "2026-12-19"},
+        "gpt-6.1-terra": {"in": 1.0, "out": 5.0, "over": {"tokens": 272000, "in": 2.0, "out": 7.5},
+                          "page": "https://developers.openai.com/api/docs/pricing", "read_on": "2026-12-19"},
+        "gpt-6-luna": {"in": 0.10, "out": 0.50, "over": {"tokens": 272000, "in": 0.20, "out": 0.75},
+                       "page": "https://developers.openai.com/api/docs/pricing", "read_on": "2026-12-19"}
+      }
+    },
+    "gemini": {
+      "name": "Google's price list",
+      "page": "https://aistudio.google.com/docs/pricing",
+      "read_on": "2026-12-19",
+      "models": {
+        "gemini-helium": {"in": 1.50, "out": 7.50, "page": "https://aistudio.google.com/docs/pricing", "read_on": "2026-12-19"},
+        "gemini-4-carbon": {"in": 4.0, "out": 20.0, "page": "https://aistudio.google.com/docs/pricing", "read_on": "2026-12-19"}
+      }
+    }
+  }
+}

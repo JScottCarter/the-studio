@@ -1,0 +1,5 @@
+# The contracts, frozen at version 1 on Dec 19, 2026. sha256  file. Checked by tests/test_contracts_frozen.py
+# A contract file is never edited: a change is a numbered amendment in AMENDMENTS.md.
+b76e93844b12079e17c2db560f82068691ec366f59dfc8a08fb20992d41c014b  CONTRACT_jobs.md
+ee7109b3b660389b958d68690077ec47f10efb0e4d4227fac8bd86d629eb1023  CONTRACT_project.md
+684355adffc80af05cb77ac3bd2866dc8ae8fd5834215f8f971c6165544f8ee2  CONTRACT_settings_providers.md

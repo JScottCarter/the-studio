@@ -1,0 +1,64 @@
+#@ transcript 2
+#@ kind: make_video
+#@ what: a whole make_edit.py run: --no-grade (no look), one shape (16x9), --no-watch, --source teleprompter; check PASS (0 fail, 1 warn), DONE, exit 0
+#@ source: written by hand on 2026-12-25 in the words the engine prints; there is no such recording, and every name, time and figure is invented
+#@ engine: the wording of Take Editor commit e7a4e03, as described, not as recorded
+#@ streams: standard output only
+#@ changed: nothing was recorded, so nothing was changed
+#@ command: see the .meta.json beside this file
+#@ exit: 0
+
+==== Talk_take_01
+EVALUATE looking at the recording as it came (about a minute)...
+EVALUATE good a face in every frame looked at
+EVALUATE      face brightness: middle 0.46, from 0.44 to 0.50 (good is 0.42 to 0.52)
+EVALUATE good no dark faces
+EVALUATE good no blown-out faces
+EVALUATE good room above the head in every shot
+EVALUATE good 3% of the picture is pure black with no detail (more than 35% is too dark)
+EVALUATE FIX  loudness -24.0 LUFS (should be -14, the level YouTube expects); the loudest moment is 6.0 dB below the limit
+EVALUATE good the sound never hits the limit (no distortion from loudness)
+EVALUATE FIX  dead air: 1 pause(s) over 1.8 s, the longest 3.0 s at 0:20.0; also at 0:20.0
+EVALUATE FIX  starts 2.0 s before the first word, ends 2.0 s after the last
+EVALUATE      speech sits 40 dB above the room noise
+PLAN reading frames and audio...
+PLAN finding your face in 120 frames...
+PLAN the camera's picture fills 100% of the frame
+PLAN a hand at your face in 0 of the frames looked at
+PLAN timing the script's words (Whisper)...
+PLAN checking the lips against the sound...
+PLAN main camera: the picture was +60 ms behind the sound (30 words): corrected
+PLAN 4 shots, 53.0 s (2.00 to 58.00, minus 3.0 s cut in 1 places)
+    2.00- 20.00   18.0 s  wide    (open)
+   23.00- 33.00   10.0 s  medium  (after a cut (pause))
+   33.00- 45.00   12.0 s  wide    (sentence)
+   45.00- 58.00   13.0 s  medium  (sentence)
+PLAN notes for the copy editor: <BUILD>\talk\edit\Talk_take_01_notes.txt
+PLAN wrote <BUILD>\talk\edit\Talk_take_01_edit.json
+EDIT 16x9...
+  sc.frame_start, sc.frame_end = 1, st.frame_final_end
+  st.frame_offset_start = max(0, p0)
+  st.frame_offset_end = max(0, st.frame_duration - p1)
+  fo.blend_alpha = 0.0; fo.keyframe_insert("blend_alpha", frame=fo.frame_final_start)
+EDIT shot   2.00- 20.00 wide   x1.00
+EDIT shot  23.00- 33.00 medium x1.30
+EDIT shot  33.00- 45.00 wide   x1.00
+EDIT shot  45.00- 58.00 medium x1.30
+EDIT frames 1590 (53.00 s) at 30 fps, 4 piece(s)
+EDIT wrote <BUILD>\talk\edit\Talk_take_01_16x9.mp4 50 MB
+QA checking Talk_take_01_16x9.mp4...
+QA Talk_take_01_16x9: PASS  (0 fail, 1 warn)
+QA   PASS  lip sync camera 1: picture +5 ms behind the sound (30 words; over 70 ms shows)
+QA   INFO  Talk_take_01_16x9.mp4  1920x1080, 0:53.0 long, 4 shots
+QA   INFO  shots: average 13.2 s, shortest 10.0 s, longest 18.0 s
+QA   PASS  every cut changes the size of the shot or the camera
+QA   PASS  no shot under 3 s
+QA   PASS  a face in every shot
+QA   INFO  face brightness: middle 0.46, from 0.44 to 0.50 (good is 0.42 to 0.52)
+QA   PASS  loudness -14.0 LUFS (should be -14, the level YouTube expects); the loudest moment is 2.0 dB below the limit
+QA   PASS  12 captions, none overlapping
+QA   WARN  sound: the room is heard between the words: only 25 dB under the voice
+QA
+QA Talk_take_01_16x9.mp4: PASS (read <BUILD>\talk\edit\Talk_take_01_16x9_QA.txt)
+DONE Talk_take_01 in 120 s  (log: <BUILD>\talk\edit\_build\Talk_take_01_log.txt)
+EXIT 0

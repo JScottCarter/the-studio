@@ -1,0 +1,51 @@
+--- a/engines/takeeditor/plan_edit.py
++++ b/engines/takeeditor/plan_edit.py
+@@ -160,7 +160,7 @@
+ face_json = os.path.join(work, "face.json")
+ if not fresh(face_json):
+     print("PLAN finding your face in %d frames..." % len(frames), flush=True)
+-    run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", os.path.join(HERE, "track_face.ps1"),
++    run([os.environ.get("STUDIO_ENGINE_PYTHON") or sys.executable, os.path.join(HERE, "..", "..", "studio", "faces", "track_face.py"),
+          os.path.join(work, "frames"), face_json])
+ faces = json.load(open(face_json, encoding="utf-8-sig"))
+ 
+@@ -233,7 +233,7 @@
+     frames2 = sorted(glob.glob(os.path.join(work2, "frames", "*.jpg")))
+     face2_json = os.path.join(work2, "face.json")
+     if not fresh2(face2_json):
+-        run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", os.path.join(HERE, "track_face.ps1"),
++        run([os.environ.get("STUDIO_ENGINE_PYTHON") or sys.executable, os.path.join(HERE, "..", "..", "studio", "faces", "track_face.py"),
+              os.path.join(work2, "frames"), face2_json])
+     faces2 = json.load(open(face2_json, encoding="utf-8-sig"))
+     picture2, k2 = picture_area(frames2, w2)
+@@ -423,7 +423,7 @@
+     fpsp, wp, hp = [float(v) for v in open(os.path.join(wkp, "prep.txt")).read().split()[1:4]]
+     framesp = sorted(glob.glob(os.path.join(wkp, "frames", "*.jpg")))
+     if not freshp(os.path.join(wkp, "face.json")):
+-        run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", os.path.join(HERE, "track_face.ps1"),
++        run([os.environ.get("STUDIO_ENGINE_PYTHON") or sys.executable, os.path.join(HERE, "..", "..", "studio", "faces", "track_face.py"),
+              os.path.join(wkp, "frames"), os.path.join(wkp, "face.json")])
+     facesp = json.load(open(os.path.join(wkp, "face.json"), encoding="utf-8-sig"))
+     picturep, kp = picture_area(framesp, wp)
+--- a/engines/takeeditor/qa_edit.py
++++ b/engines/takeeditor/qa_edit.py
+@@ -143,7 +143,7 @@
+ length = nframes / fps
+ if not shots: mids = mids[:int(m.group(5))]; times = mids
+ fj = os.path.join(work, "face.json")
+-rf = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", os.path.join(HERE, "track_face.ps1"), work, fj],
++rf = subprocess.run([os.environ.get("STUDIO_ENGINE_PYTHON") or sys.executable, os.path.join(HERE, "..", "..", "studio", "faces", "track_face.py"), work, fj],
+                     capture_output=True, text=True)
+ if not os.path.exists(fj): sys.exit("QA the face finder did not run, so the video was not checked: %s" % ((rf.stderr or rf.stdout or "no reason given").strip().splitlines() or ["no reason given"])[-1][:300])
+ faces = {f["f"]: f for f in json.load(open(fj, encoding="utf-8-sig"))}
+--- a/engines/takeeditor/fit_look.py
++++ b/engines/takeeditor/fit_look.py
+@@ -93,7 +93,7 @@
+     pd = os.path.join(tmp, "plain"); os.makedirs(pd, exist_ok=True)
+     plain = stills(look, keep=pd)
+     fj = os.path.join(tmp, "face.json")
+-    subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", os.path.join(HERE, "track_face.ps1"), pd, fj], capture_output=True, text=True)
++    subprocess.run([os.environ.get("STUDIO_ENGINE_PYTHON") or sys.executable, os.path.join(HERE, "..", "..", "studio", "faces", "track_face.py"), pd, fj], capture_output=True, text=True)
+     try: found = {int(f["f"]): f for f in json.load(open(fj, encoding="utf-8-sig"))}
+     except (OSError, ValueError): found = {}
+     skins = []

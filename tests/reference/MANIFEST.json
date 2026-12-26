@@ -1,0 +1,37 @@
+{
+ "manifest": 1,
+ "what": "The reference takes and the golden results made from them. The list is empty: the first recording was private, and it and everything measured on it were taken out before the first public version. The media is never in git: it lives in one folder outside the repository, and a test that needs it is skipped when it is not there. tests/reference/README.md says what an entry holds.",
+ "media_root": {
+  "variable": "STUDIO_REFERENCE_MEDIA",
+  "default": "a folder named reference_media beside the repository folder"
+ },
+ "takes": [],
+ "goldens": [],
+ "still_wanted": [
+  {
+   "name": "sample",
+   "what": "the sample take that ships in the app: 30 to 45 seconds, one person, a script, recorded by the owner and cleared for shipping",
+   "waits_for": "the owner"
+  },
+  {
+   "name": "no_script",
+   "what": "a take with no script",
+   "waits_for": "the owner"
+  },
+  {
+   "name": "upright",
+   "what": "an upright phone video",
+   "waits_for": "the owner"
+  },
+  {
+   "name": "two_cameras",
+   "what": "a two-camera take",
+   "waits_for": "the owner"
+  },
+  {
+   "name": "noisy_room",
+   "what": "a noisy-room take",
+   "waits_for": "the owner"
+  }
+ ]
+}

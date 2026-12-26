@@ -1,0 +1,20 @@
+#@ transcript 2
+#@ kind: broll_apply
+#@ what: one picture laid, one left out, a warning and a thing not measured
+#@ source: written by hand on 2026-12-25 from the lines in docs/PICTURES_AND_MUSIC.md; no engine was run
+#@ engine: version 2 of the pictures and music steps, as described, not as recorded
+#@ streams: a refusal is on the error stream, all else on standard output
+#@ changed: nothing was recorded, so nothing was changed
+#@ command: see the .meta.json beside this file
+#@ exit: 0
+BROLL downloading "Union soldiers in camp" from commons
+BROLL left out "The cemetery": its page is not there any more
+BROLL laying 1 picture(s) into the video...
+BROLL frame 1/720
+BROLL frame 360/720
+BROLL frame 720/720
+BROLL check WARN the picture at 0:08 is small for this frame
+BROLL not measured: lip sync
+BROLL wrote <BUILD>/edit_v001/Talk_take_01_16x9_broll.mp4
+BROLL credits: <BUILD>/edit_v001/Talk_take_01_16x9_broll_CREDITS.txt
+EXIT 0

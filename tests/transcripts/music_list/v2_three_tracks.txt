@@ -1,0 +1,15 @@
+#@ transcript 2
+#@ kind: music_list
+#@ what: three tracks, one refused
+#@ source: written by hand on 2026-12-25 from the lines in docs/PICTURES_AND_MUSIC.md; no engine was run
+#@ engine: version 2 of the pictures and music steps, as described, not as recorded
+#@ streams: a refusal is on the error stream, all else on standard output
+#@ changed: nothing was recorded, so nothing was changed
+#@ command: see the .meta.json beside this file
+#@ exit: 0
+MUSIC listening to calm/Quiet Morning.mp3 (1/3)
+MUSIC listening to calm/Untitled.mp3 (2/3)
+MUSIC refused calm/Untitled.mp3: no note beside it (Untitled.txt)
+MUSIC listening to upbeat/Open Road.mp3 (3/3)
+MUSIC listed 3 track(s), 2 usable
+EXIT 0

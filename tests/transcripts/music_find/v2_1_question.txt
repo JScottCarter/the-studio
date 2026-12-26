@@ -1,0 +1,12 @@
+#@ transcript 2
+#@ kind: music_find
+#@ what: pass 1: the question for the AI is written, nothing is sent
+#@ source: written by hand on 2026-12-25 from the lines in docs/PICTURES_AND_MUSIC.md; no engine was run
+#@ engine: version 2 of the pictures and music steps, as described, not as recorded
+#@ streams: a refusal is on the error stream, all else on standard output
+#@ changed: nothing was recorded, so nothing was changed
+#@ command: see the .meta.json beside this file
+#@ exit: 0
+MUSIC refused calm/Untitled.mp3: no note beside it (Untitled.txt)
+MUSIC nothing was sent. Paste <BUILD>/edit_v001/music/PASTE_music.md into any AI chat, save its reply to a file, then run this again with --reply <that file>.
+EXIT 0

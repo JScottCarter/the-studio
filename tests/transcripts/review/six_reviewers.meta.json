@@ -1,0 +1,17 @@
+{
+ "kind": "review",
+ "case": "six_reviewers",
+ "written_by_hand": true,
+ "note": "No engine printed this. The recording does not exist, and every figure is invented.",
+ "command": [
+  "python",
+  "-u",
+  "<ENGINES>\\review_run.py",
+  "<BUILD>\\talk\\edit"
+ ],
+ "exit_code": 0,
+ "engine_commit": "e7a4e03",
+ "date": "2026-12-25",
+ "streams": "standard output only",
+ "stderr_lines": []
+}

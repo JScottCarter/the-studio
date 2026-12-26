@@ -1,0 +1,6 @@
+# The copied engines and the frozen contracts are checked by hash: git must never change their line ends.
+engines/takeeditor/** -text
+docs/contracts/** -text
+tests/transcripts/** -text
+studio/faces/tests/fixture/windows.json -text
+studio/faces/model/*.onnx binary

@@ -1,0 +1,32 @@
+#@ transcript 2
+#@ kind: review
+#@ what: review_run.py with six reviewers, the yes already given, exit 0
+#@ source: written by hand on 2026-12-25 in the words the engine prints; there is no such recording, and every name, time and figure is invented
+#@ engine: the wording of Take Editor commit e7a4e03, as described, not as recorded
+#@ streams: standard output only
+#@ changed: nothing was recorded, so nothing was changed
+#@ command: see the .meta.json beside this file
+#@ exit: 0
+PACKET the check has been improved since this video was checked: checking the video first (a few minutes)...
+QA Talk_take_01_16x9: PASS  (0 fail, 1 warn)
+QA   WARN  sound: the room is heard between the words: only 25 dB under the voice
+QA
+PACKET for the showrunner: about 3 pages of text   (8000 characters, about 2000 tokens)
+PACKET for the copy-editor: about 3 pages of text   (8000 characters, about 2000 tokens)
+PACKET for the mastering-engineer: about 3 pages of text   (8000 characters, about 2000 tokens)
+PACKET for the picture-editor: about 3 pages of text and 2 pictures  (8000 characters, about 5000 tokens)
+PACKET for the colorist: about 3 pages of text and 2 pictures  (8000 characters, about 5000 tokens)
+PACKET for the qa: about 3 pages of text and 2 pictures  (8000 characters, about 5000 tokens)
+PACKET all six reviewers together: about 21000 tokens of reading. The three that read text only: about 6000.
+PACKET wrote <BUILD>\talk\edit\review\round_1
+REVIEW will send to Claude Code (model sonnet): 6 reviewer(s), 2 pictures each for the picture reviewers, about 30000 words of reading in all (your AI plan or bill counts that as about 40000 tokens); each reviewer also carries Claude Code's own overhead.
+REVIEW what leaves this PC: the captions, the measurements, and small still frames of the video (and the few full-size frames above). No video or sound file.
+REVIEW copy-editor     ok  10s, 20000 tokens in, 1000 out, $0.05
+REVIEW mastering-engineer ok  10s, 20000 tokens in, 1000 out, $0.05
+REVIEW picture-editor  ok  10s, 20000 tokens in, 1000 out, $0.05
+REVIEW colorist        ok  10s, 20000 tokens in, 1000 out, $0.05
+REVIEW showrunner      ok  10s, 20000 tokens in, 1000 out, $0.05
+REVIEW qa              ok  10s, 20000 tokens in, 1000 out, $0.05
+REVIEW 5 finding(s) from 6 reviewer(s): 2 the editor can fix, 0 need your yes, 3 for a person to look at, 0 that software cannot fix
+REVIEW wrote <BUILD>\talk\edit\review\round_1\REVIEW.md
+EXIT 0

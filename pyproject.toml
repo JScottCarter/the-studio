@@ -1,0 +1,50 @@
+# The Studio. Step 0 file: after Step 0 only the tech lead edits it.
+# Nothing here was installed in Step 0. Stream D pins exact versions with hashes in a lock file.
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "the-studio"
+version = "1.0.0"                      # keep in step with studio/core/version.py
+description = "A free content creation studio that runs on your own computer"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+license = "GPL-3.0-or-later"
+authors = [{ name = "Scott Carter" }]
+# What the app itself needs (the installer). Lower bounds only: 6.12 is what the trial ran.
+dependencies = [
+    "PySide6>=6.12",
+    "numpy>=2.0",
+    "Pillow>=10.0",
+    "opencv-python-headless",          # stream E's face detector; the exact package is E's and D's to settle
+    "keyring",                         # stream C; to be checked inside a packaged app before it is relied on
+]
+
+[project.optional-dependencies]
+# The "engine site": downloaded on first run, on PYTHONPATH for job hosts only. PyTorch is picked per machine
+# (NVIDIA, plain processor, Apple Silicon), so it is not installed from this list as it stands.
+# Bounds are the ones in engines/takeeditor/requirements.txt.
+engines = [
+    "torch",
+    "scipy>=1.14",
+    "transformers>=4.45",
+    "huggingface-hub>=0.25",
+    "safetensors>=0.4",
+]
+test = ["pytest"]
+
+[project.gui-scripts]
+studio = "studio.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["studio*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "studio"]
+pythonpath = ["."]
+norecursedirs = ["engines", "packaging", "_tmp", ".venv", "out"]
+
+[tool.setuptools.package-data]
+"studio.shell" = ["studio.ico", "arrow.png"]
+"studio.faces" = ["model/face_detection_yunet_2023mar.onnx", "model/LICENSE.txt"]

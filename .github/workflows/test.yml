@@ -1,0 +1,89 @@
+# The unit tests: on Windows for every push, and on a Mac when someone asks for it. Stream F owns this file (WORKSTREAMS.md, stream F).
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Tests are kept few on purpose:
+#   - a push is tested once. There is no pull_request trigger: it ran the same tests again for the same commit.
+#     A pull request from someone else's copy of the repository would need it back
+#   - the Mac runs only when it is started by hand. DO THAT BEFORE EVERY RELEASE: a fault that only a Mac shows is not
+#     seen before then. On GitHub: Actions, test, Run workflow, tick "Also test on a Mac"
+#
+# What it does: tests/run_tests.py with Python 3.13 with PySide6 and pytest from PyPI. Minutes, no engines, no Blender, no
+# models, no downloads beyond PySide6 and pytest. The reference media is not on these machines, so the tests that need it
+# are skipped and say so (tests/reference/refmedia.py).
+#
+# What it does not do yet:
+#   - the nightly reference builds on a machine that has the packs (WORKSTREAMS.md): there is no such machine
+#   - install keyring. A test of another stream that needs one of them must skip when
+#     it is missing, or its owner adds it to the "Install" step below
+#   - build or sign anything: that is build.yml, stream D
+name: test
+
+on:
+  push:
+    branches: ["**"]            # not a tag: its commit was tested when it was pushed
+  workflow_dispatch:
+    inputs:
+      mac:
+        description: Also test on a Mac
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}-${{ inputs.mac && 'mac' || 'push' }}      # a push does not stop a Mac run
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: unit tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # macos-latest is an Apple Silicon machine, the only kind of Mac Phase 1 supports (RISKS.md risk 9)
+        os: ${{ fromJSON(inputs.mac && '["windows-latest", "macos-latest"]' || '["windows-latest"]') }}
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      # The engines and the contracts are guarded by SHA-256 of their bytes (tests/test_engine_hashes.py,
+      # tests/test_contracts_frozen.py). Git on Windows must not rewrite line ends on the way in.
+      - name: Keep line ends as committed
+        run: git config --global core.autocrlf false
+
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install test dependencies
+        run: python -m pip install "PySide6>=6.12" pytest numpy scipy opencv-python-headless pillow
+
+      - name: What is installed
+        run: |
+          python --version
+          python -m pip list
+
+      - name: The app starts
+        run: python -m studio --selftest start --out out/selftest_start.json
+
+      - name: Run every test
+        run: python tests/run_tests.py
+
+      - name: The gate check, on the stand-ins
+        run: python tests/e2e/gate_check.py --out out/gate_check.json
+
+      - name: Keep the result files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ matrix.os }}
+          path: out/*.json
+          if-no-files-found: ignore

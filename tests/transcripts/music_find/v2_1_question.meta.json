@@ -1,0 +1,20 @@
+{
+ "kind": "music_find",
+ "case": "v2_1_question",
+ "written_by_hand": true,
+ "note": "No engine printed this. The command is the one the adapter would give, and engine_commit is the commit of docs/PICTURES_AND_MUSIC.md, where the lines come from.",
+ "command": [
+  "python",
+  "-u",
+  "<ENGINES>/music_find.py",
+  "<BUILD>/edit_v001",
+  "--video",
+  "Talk_take_01_16x9",
+  "--ai",
+  "manual"
+ ],
+ "exit_code": 0,
+ "engine_commit": "0806ed4",
+ "date": "2026-12-25",
+ "streams": "standard output; the last line of a file that ends with EXIT 1 belongs to the error stream"
+}

@@ -1,0 +1,18 @@
+#@ transcript 2
+#@ kind: broll_find
+#@ what: pass 3: the search after a yes, one library refuses
+#@ source: written by hand on 2026-12-25 from the lines in docs/PICTURES_AND_MUSIC.md; no engine was run
+#@ engine: version 2 of the pictures and music steps, as described, not as recorded
+#@ streams: a refusal is on the error stream, all else on standard output
+#@ changed: nothing was recorded, so nothing was changed
+#@ command: see the .meta.json beside this file
+#@ exit: 0
+BROLL searching commons for "union soldiers camp"
+BROLL searching loc for "union soldiers camp"
+BROLL problem: The Library of Congress did not answer the search for "union soldiers camp" (error 503).
+BROLL found 5 picture(s) for "Union soldiers in camp" (1/2)
+BROLL searching commons for "gettysburg cemetery"
+BROLL found 1 picture(s) for "The cemetery" (2/2)
+BROLL total 2 moment(s), 6 picture(s)
+BROLL wrote <BUILD>/edit_v001/broll/broll.json
+EXIT 0

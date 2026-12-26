@@ -1,0 +1,16 @@
+#@ transcript 2
+#@ kind: music_apply
+#@ what: music on the plain video, one track refused
+#@ source: written by hand on 2026-12-25 from the lines in docs/PICTURES_AND_MUSIC.md; no engine was run
+#@ engine: version 2 of the pictures and music steps, as described, not as recorded
+#@ streams: a refusal is on the error stream, all else on standard output
+#@ changed: nothing was recorded, so nothing was changed
+#@ command: see the .meta.json beside this file
+#@ exit: 0
+MUSIC refused calm/Gone.mp3: the file is gone
+MUSIC laying 1 piece(s) of music under Talk_take_01_16x9.mp4...
+MUSIC the finished sound is -14.0 LUFS, true peak -1.2 dB
+MUSIC check WARN the music is nearly as loud as the voice at 0:12
+MUSIC wrote <BUILD>/edit_v001/Talk_take_01_16x9_music.mp4
+MUSIC credits: <BUILD>/edit_v001/Talk_take_01_16x9_music_CREDITS.txt
+EXIT 0
