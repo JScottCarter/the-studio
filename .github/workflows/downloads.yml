@@ -1,0 +1,27 @@
+# Once a week: does every file the Studio downloads still exist? SPDX-License-Identifier: GPL-3.0-or-later
+#
+# When a file is gone, the run fails and GitHub writes to the person who added this file or last changed its times. It costs nothing in a
+# public repository, and it runs only there. GitHub switches the times off after 60 days without any change in the repository, and writes
+# before it does: Actions, downloads, Enable workflow puts it on again.
+name: downloads
+
+on:
+  schedule:
+    - cron: "23 7 * * 1"          # Mondays, 07:23 UTC. Not on the hour, when GitHub is busiest
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  look:
+    name: every download still exists
+    if: github.repository == 'JScottCarter/the-studio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Ask for each file
+        run: python3 packaging/packs/check_downloads.py
